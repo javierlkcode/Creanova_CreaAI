@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Business Analyst Agent — CreaAI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="business-analyst" data-title="Business Analyst Agent">
+<div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99;"></div>
+<div class="dashboard-layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="dashboard-main">
+    <div id="topbar" class="topbar"></div>
+    <main class="page-content">
+      <div class="badge badge-demo mb-4" style="display:inline-flex;">⚠️ Sample Data — Semua data merupakan contoh ilustrasi, bukan data aktual bisnis</div>
+
+      <div class="grid lg:grid-cols-3 gap-6 mb-6">
+        <!-- Business Overview cards -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dcfce7;"></div>
+          <div class="stat-value">Rp 12.5jt</div>
+          <div class="stat-label">Est. Revenue (Sample)</div>
+          <div class="stat-change">↑ +15% vs bulan lalu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dbeafe;"></div>
+          <div class="stat-value">38</div>
+          <div class="stat-label">Transaksi (Sample)</div>
+          <div class="stat-change">↑ +8 vs bulan lalu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fef9c3;"></div>
+          <div class="stat-value">4.8</div>
+          <div class="stat-label">Avg. Rating (Sample)</div>
+          <div class="stat-change">Dari 24 ulasan</div>
+        </div>
+      </div>
+
+      <!-- Main Analysis -->
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <!-- Product Performance -->
+        <div class="card p-5">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <h2 style="font-size:1rem;font-weight:700;color:#0f172a;">Product Performance</h2>
+            <span class="badge badge-demo">Sample Data</span>
+          </div>
+          <div id="productPerformance"></div>
+        </div>
+
+        <!-- Channel Analysis -->
+        <div class="card p-5">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <h2 style="font-size:1rem;font-weight:700;color:#0f172a;">Channel Performance</h2>
+            <span class="badge badge-demo">Sample Data</span>
+          </div>
+          <div id="channelAnalysis"></div>
+        </div>
+      </div>
+
+      <!-- AI Analysis Panel -->
+      <div class="card p-6 mb-6">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#ddd6fe,#c4b0f4);display:flex;align-items:center;justify-content:center;"></div>
+            <div>
+              <h2 style="font-weight:700;color:#0f172a;font-size:1.1rem;">Business Analyst Agent</h2>
+              <p style="font-size:0.8rem;color:#94a3b8;">AI-powered business insights • 25 credits</p>
+            </div>
+          </div>
+          <button onclick="runAnalysis()" class="btn btn-primary" id="analyzeBtn">
+            Generate Analysis — 25 Credits
+          </button>
+        </div>
+        <div id="analysisResult" style="min-height:200px;display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;color:#94a3b8;"><div style="font-size:2.5rem;margin-bottom:8px;"></div><p>Klik "Generate Analysis" untuk melihat insight bisnis</p></div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="card p-5">
+        <h2 style="font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:16px;">Rekomendasi Pengembangan</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="result-box">
+            <h4>Marketing Digital</h4>
+            <ul style="font-size:0.85rem;color:#475569;list-style:disc;padding-left:16px;margin-top:4px;line-height:1.8;">
+              <li>Tingkatkan frekuensi posting Instagram 4-5x/minggu</li>
+              <li>Buat Reels tutorial perawatan tanaman</li>
+              <li>Optimalkan bio Instagram dengan link bio</li>
+            </ul>
+          </div>
+          <div class="result-box">
+            <h4>Operasional</h4>
+            <ul style="font-size:0.85rem;color:#475569;list-style:disc;padding-left:16px;margin-top:4px;line-height:1.8;">
+              <li>Buat sistem pencatatan stok yang terstruktur</li>
+              <li>Update foto produk secara berkala</li>
+              <li>Siapkan template respons cepat untuk WA</li>
+            </ul>
+          </div>
+          <div class="result-box">
+            <h4>Penjualan</h4>
+            <ul style="font-size:0.85rem;color:#475569;list-style:disc;padding-left:16px;margin-top:4px;line-height:1.8;">
+              <li>Buat program referral untuk pembeli setia</li>
+              <li>Kembangkan paket bundle produk</li>
+              <li>Ekspansi ke marketplace baru</li>
+            </ul>
+          </div>
+          <div class="result-box">
+            <h4>Ekosistem</h4>
+            <ul style="font-size:0.85rem;color:#475569;list-style:disc;padding-left:16px;margin-top:4px;line-height:1.8;">
+              <li>Perkuat jaringan dengan penjual greenhouse</li>
+              <li>Kolaborasi dengan content creator tanaman</li>
+              <li>Bergabung komunitas tanaman hias online</li>
+            </ul>
+          </div>
+        </div>
+        <p class="mt-4" style="font-size:0.78rem;color:#94a3b8;font-style:italic;">*Rekomendasi di atas merupakan saran umum berdasarkan profil bisnis yang diinputkan. Bukan hasil analisis data aktual.</p>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="script.js"></script>
+<script>
+const products = [
+  { name:'Anthurium Jemanii', sales:14, revenue:'Rp 4.2jt', trend:'+20%' },
+  { name:'Gelombang Cinta',   sales:10, revenue:'Rp 3.1jt', trend:'+12%' },
+  { name:'Aglaonema',         sales:8,  revenue:'Rp 2.4jt', trend:'+5%' },
+  { name:'Philodendron',      sales:4,  revenue:'Rp 1.5jt', trend:'-2%' },
+  { name:'Kuping Gajah',      sales:4,  revenue:'Rp 0.8jt', trend:'+8%' },
+  { name:'Superboom',         sales:2,  revenue:'Rp 0.5jt', trend:'+30%' }
+];
+
+const channels = [
+  { name:'Instagram',      score:82, orders:18, trend:'+15%' },
+  { name:'WhatsApp',       score:75, orders:12, trend:'+8%' },
+  { name:'Marketplace',    score:65, orders:6,  trend:'+22%' },
+  { name:'YouTube',        score:45, orders:2,  trend:'+5%' },
+  { name:'Facebook Groups',score:35, orders:2,  trend:'-3%' }
+];
+
+function renderProductPerformance() {
+  const max = Math.max(...products.map(p=>p.sales));
+  document.getElementById('productPerformance').innerHTML = products.map(p => `
+    <div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span style="font-size:0.82rem;font-weight:600;color:#1e293b;">${p.name}</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:0.78rem;color:#94a3b8;">${p.revenue}</span>
+          <span style="font-size:0.75rem;font-weight:600;color:${p.trend.startsWith('+')?'#166534':'#9a3412'}">${p.trend}</span>
+        </div>
+      </div>
+      <div class="progress-bar" style="height:6px;"><div class="progress-fill" style="width:${(p.sales/max*100).toFixed(0)}%;"></div></div>
+      <div style="font-size:0.72rem;color:#94a3b8;margin-top:2px;">${p.sales} transaksi (sample)</div>
+    </div>`).join('');
+}
+
+function renderChannelAnalysis() {
+  document.getElementById('channelAnalysis').innerHTML = channels.map(c => `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <div style="width:36px;text-align:center;font-size:1.1rem;">
+        ${c.name==='Instagram'?'📸':c.name==='WhatsApp'?'💬':c.name==='YouTube'?'🎬':c.name==='Marketplace'?'🛒':'👥'}
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+          <span style="font-size:0.82rem;font-weight:600;color:#1e293b;">${c.name}</span>
+          <span style="font-size:0.78rem;font-weight:600;color:#5b3fd4;">${c.score}% score</span>
+        </div>
+        <div class="progress-bar" style="height:6px;"><div class="progress-fill" style="width:${c.score}%;"></div></div>
+        <div style="font-size:0.72rem;color:#94a3b8;margin-top:2px;">${c.orders} orders · ${c.trend}</div>
+      </div>
+    </div>`).join('');
+}
+
+async function runAnalysis() {
+  if (!deductCredits(25, 'Business Analyst Agent')) return;
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true; btn.textContent = 'Menganalisis...';
+  const ra = document.getElementById('analysisResult');
+
+  const steps = ['Menganalisis data profil bisnis...','Mengevaluasi performa produk...','Menghitung efektivitas channel...','Menyusun insight & rekomendasi...','Analisis selesai!'];
+  ra.innerHTML = `<div style="width:100%;">${steps.map((s,i)=>`<div class="ai-step ${i===0?'active':'pending'}" id="ba${i}">⏳ ${s}</div>`).join('')}</div>`;
+
+  for(let i=0;i<steps.length;i++){
+    await new Promise(r=>setTimeout(r,700));
+    if(i>0){const p=document.getElementById(`ba${i-1}`);if(p)p.className='ai-step done';}
+    const el=document.getElementById(`ba${i}`);
+    if(el)el.className='ai-step active';
+  }
+  await new Promise(r=>setTimeout(r,400));
+
+  const result = AI_RESPONSES.businessAnalysis();
+  ra.innerHTML = `
+    <div style="width:100%;" class="animate-fade">
+      <div class="content-output mb-4" id="analysisContent" style="font-size:0.85rem;">${result}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="copyToClipboard(document.getElementById('analysisContent').textContent,this)" class="btn btn-secondary btn-sm">📋 Salin</button>
+        <button onclick="saveContent(document.getElementById('analysisContent').textContent)" class="btn btn-ghost btn-sm">💾 Simpan</button>
+      </div>
+    </div>`;
+  btn.disabled=false; btn.textContent='Generate Analysis — 25 Credits';
+  showToast('Analisis bisnis selesai!','success');
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderProductPerformance(); renderChannelAnalysis(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengaturan — CreaAI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="settings" data-title="Pengaturan">
+<div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99;"></div>
+<div class="dashboard-layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="dashboard-main">
+    <div id="topbar" class="topbar"></div>
+    <main class="page-content">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 flex flex-col gap-5">
+          <div class="card p-6">
+            <h2 style="font-weight:700;color:#0f172a;font-size:1.05rem;margin-bottom:4px;">Informasi Akun</h2>
+            <p style="font-size:0.82rem;color:#94a3b8;margin-bottom:20px;">Kelola nama dan kontak yang digunakan CreaAI.</p>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="form-label" for="settingsName">Nama</label>
+                <input id="settingsName" class="form-input" type="text" value="CreaNova User"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="settingsEmail">Email</label>
+                <input id="settingsEmail" class="form-input" type="email" value="user@creanova.id"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-6">
+            <h2 style="font-weight:700;color:#0f172a;font-size:1.05rem;margin-bottom:4px;">Preferensi</h2>
+            <p style="font-size:0.82rem;color:#94a3b8;margin-bottom:16px;">Atur tampilan dan bahasa aplikasi.</p>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="form-label" for="settingsLanguage">Bahasa</label>
+                <select id="settingsLanguage" class="form-select">
+                  <option value="id">Bahasa Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="settingsTheme">Tema</label>
+                <select id="settingsTheme" class="form-select">
+                  <option value="light">Terang</option>
+                  <option value="system">Mengikuti sistem</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-6">
+            <h2 style="font-weight:700;color:#0f172a;font-size:1.05rem;margin-bottom:16px;">Notifikasi</h2>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;">
+                <span>
+                  <span style="display:block;font-size:0.88rem;font-weight:600;color:#1e293b;">Notifikasi konten</span>
+                  <span style="display:block;font-size:0.78rem;color:#94a3b8;">Pengingat jadwal konten yang akan dipublikasikan</span>
+                </span>
+                <input id="contentNotification" type="checkbox" checked/>
+              </label>
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;">
+                <span>
+                  <span style="display:block;font-size:0.88rem;font-weight:600;color:#1e293b;">Notifikasi kredit</span>
+                  <span style="display:block;font-size:0.78rem;color:#94a3b8;">Peringatan ketika saldo kredit menipis</span>
+                </span>
+                <input id="creditNotification" type="checkbox" checked/>
+              </label>
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;">
+                <span>
+                  <span style="display:block;font-size:0.88rem;font-weight:600;color:#1e293b;">Update CreaAI</span>
+                  <span style="display:block;font-size:0.78rem;color:#94a3b8;">Informasi fitur dan pembaruan baru</span>
+                </span>
+                <input id="productNotification" type="checkbox"/>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <div class="card p-5">
+            <h3 style="font-weight:700;color:#0f172a;font-size:0.95rem;margin-bottom:14px;">Ringkasan Akun</h3>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+              <div id="settingsAvatar" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#3d2b8a,#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">CU</div>
+              <div>
+                <div id="settingsAccountName" style="font-weight:700;color:#1e293b;">CreaNova User</div>
+                <div id="settingsAccountEmail" style="font-size:0.78rem;color:#94a3b8;">user@creanova.id</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #f1f5f9;">
+              <span style="font-size:0.82rem;color:#64748b;">Paket</span>
+              <span style="font-size:0.82rem;font-weight:700;color:#5b3fd4;">Growth</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #f1f5f9;">
+              <span style="font-size:0.82rem;color:#64748b;">Saldo kredit</span>
+              <span style="font-size:0.82rem;font-weight:700;color:#1e293b;" class="credit-display">850</span>
+            </div>
+          </div>
+
+          <div class="card p-5">
+            <h3 style="font-weight:700;color:#0f172a;font-size:0.95rem;margin-bottom:10px;">Data Lokal</h3>
+            <p style="font-size:0.78rem;color:#94a3b8;line-height:1.6;margin-bottom:14px;">Menghapus pengaturan demo dan konten yang tersimpan pada browser ini.</p>
+            <button onclick="resetSettings()" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;color:#9a3412;border-color:#fed7aa;">Reset Pengaturan</button>
+          </div>
+
+          <button onclick="saveSettings()" class="btn btn-primary btn-lg" style="justify-content:center;">Simpan Pengaturan</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="script.js"></script>
+<script>
+function loadSettings() {
+  const saved = localStorage.getItem('creaai_settings');
+  if (!saved) return;
+  try {
+    const settings = JSON.parse(saved);
+    document.getElementById('settingsName').value = settings.name || 'CreaNova User';
+    document.getElementById('settingsEmail').value = settings.email || 'user@creanova.id';
+    document.getElementById('settingsLanguage').value = settings.language || 'id';
+    document.getElementById('settingsTheme').value = settings.theme || 'light';
+    document.getElementById('contentNotification').checked = settings.contentNotification !== false;
+    document.getElementById('creditNotification').checked = settings.creditNotification !== false;
+    document.getElementById('productNotification').checked = settings.productNotification === true;
+  } catch (error) {
+    console.error('Gagal memuat pengaturan:', error);
+  }
+  updateSettingsSummary();
+}
+
+function updateSettingsSummary() {
+  const name = document.getElementById('settingsName').value.trim() || 'CreaNova User';
+  const email = document.getElementById('settingsEmail').value.trim() || 'user@creanova.id';
+  document.getElementById('settingsAccountName').textContent = name;
+  document.getElementById('settingsAccountEmail').textContent = email;
+  document.getElementById('settingsAvatar').textContent = name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase();
+}
+
+function saveSettings() {
+  const settings = {
+    name: document.getElementById('settingsName').value.trim(),
+    email: document.getElementById('settingsEmail').value.trim(),
+    language: document.getElementById('settingsLanguage').value,
+    theme: document.getElementById('settingsTheme').value,
+    contentNotification: document.getElementById('contentNotification').checked,
+    creditNotification: document.getElementById('creditNotification').checked,
+    productNotification: document.getElementById('productNotification').checked
+  };
+  if (!settings.name || !settings.email) {
+    showToast('Nama dan email wajib diisi.', 'error');
+    return;
+  }
+  localStorage.setItem('creaai_settings', JSON.stringify(settings));
+  MOCK.user.name = settings.name;
+  MOCK.user.email = settings.email;
+  updateSettingsSummary();
+  showToast('Pengaturan berhasil disimpan!', 'success');
+}
+
+function resetSettings() {
+  if (!confirm('Hapus pengaturan demo yang tersimpan di browser ini?')) return;
+  localStorage.removeItem('creaai_settings');
+  document.getElementById('settingsName').value = 'CreaNova User';
+  document.getElementById('settingsEmail').value = 'user@creanova.id';
+  document.getElementById('settingsLanguage').value = 'id';
+  document.getElementById('settingsTheme').value = 'light';
+  document.getElementById('contentNotification').checked = true;
+  document.getElementById('creditNotification').checked = true;
+  document.getElementById('productNotification').checked = false;
+  updateSettingsSummary();
+  showToast('Pengaturan dikembalikan ke bawaan.', 'info');
+}
+
+document.getElementById('settingsName').addEventListener('input', updateSettingsSummary);
+document.getElementById('settingsEmail').addEventListener('input', updateSettingsSummary);
+document.addEventListener('DOMContentLoaded', loadSettings);
+</script>
+</body>
+</html>

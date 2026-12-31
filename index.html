@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CreaNova — Teknologi AI untuk UMKM Indonesia</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        purple: { 50:'#f8f5ff',100:'#f0eaff',200:'#ddd6fe',300:'#c4b0f4',400:'#9d7ee8',500:'#7c5cd8',600:'#5b3fd4',700:'#3d2b8a',800:'#2d1b69',900:'#1e0a3c' }
+      }}}
+    }
+  </script>
+  <style>
+    #beranda { background:#1e0a3c; }
+    .hero-video {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      z-index:0;
+    }
+    .hero-overlay {
+      position:absolute;
+      inset:0;
+      z-index:1;
+      background:
+        linear-gradient(90deg,rgba(20,8,55,0.38) 0%,rgba(30,10,60,0.28) 48%,rgba(30,10,60,0.20) 100%),
+        linear-gradient(180deg,rgba(14,6,38,0.06),rgba(14,6,38,0.32));
+      pointer-events:none;
+    }
+    #beranda > .hero-content { position:relative; z-index:2; }
+    #beranda h1,
+    #beranda h2,
+    #beranda p,
+    #beranda .hero-copy {
+      text-shadow:
+        0 2px 5px rgba(5,2,24,0.95),
+        0 4px 16px rgba(5,2,24,0.78),
+        0 0 32px rgba(5,2,24,0.62);
+    }
+    #beranda h1 {
+      color:#ffffff !important;
+      -webkit-text-stroke:0.25px rgba(255,255,255,0.2);
+    }
+    #beranda h1 span {
+      display:inline-block;
+      color:#ffffff !important;
+      -webkit-text-fill-color:#ffffff !important;
+      background:none !important;
+      -webkit-text-stroke:0.35px rgba(255,255,255,0.75);
+      text-shadow:
+        0 2px 3px rgba(2,1,18,1),
+        0 5px 12px rgba(2,1,18,0.95),
+        0 0 24px rgba(2,1,18,0.82) !important;
+      filter:none;
+    }
+    #beranda h1 + p {
+      color:rgba(255,255,255,0.92) !important;
+    }
+    #beranda .hero-badge,
+    #beranda .hero-stats {
+      text-shadow:0 2px 8px rgba(5,2,24,0.95);
+    }
+    #beranda .hero-video { opacity:0.96; }
+    .pub-nav-link { padding:8px 14px;border-radius:8px;font-size:0.875rem;font-weight:500;color:#475569;transition:all 0.2s;text-decoration:none; }
+    .pub-nav-link:hover { color:#3d2b8a;background:#f8f5ff; }
+    .pub-nav-link.active { color:#3d2b8a;background:#f0eaff; }
+    .section-label { display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:20px;font-size:0.75rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;background:#f0eaff;color:#5b3fd4;margin-bottom:16px; }
+    .pillar-card { background:white;border-radius:20px;padding:36px 28px;border:1px solid #f0eaff;transition:all 0.3s; }
+    .pillar-card:hover { box-shadow:0 12px 40px rgba(91,63,212,0.12);transform:translateY(-4px); }
+    .agent-feature-card { background:white;border-radius:16px;padding:24px;border:1px solid #f0eaff;transition:all 0.3s; }
+    .agent-feature-card:hover { border-color:#c4b0f4;box-shadow:0 8px 24px rgba(91,63,212,0.12);transform:translateY(-3px); }
+    .step-card { background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px; }
+    .logo-mark { display:inline-flex;align-items:center;gap:10px;text-decoration:none; }
+    @media(max-width:1023px){ #mobileMenu { display:none; } #mobileMenu.open { display:block; } }
+  </style>
+</head>
+<body class="bg-white">
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid #f0eaff;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;">
+    <!-- Logo -->
+    <a href="index.html" class="logo-mark">
+      <div style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3d2b8a,#7c5cd8);flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 200 200" fill="none">
+          <path d="M160 52 C140 22,68 14,42 52 C20 80,20 120,42 148 C68 186,140 178,160 148 L148 136 C130 158,76 164,58 140 C40 118,40 82,58 60 C76 36,130 42,148 64 Z" fill="white"/>
+          <line x1="148" y1="68" x2="174" y2="50" stroke="white" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="180" cy="46" r="11" fill="white"/>
+          <line x1="148" y1="132" x2="174" y2="150" stroke="white" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="180" cy="154" r="11" fill="white"/>
+          <path d="M100 74 L106.5 93.5 L126 100 L106.5 106.5 L100 126 L93.5 106.5 L74 100 L93.5 93.5 Z" fill="white"/>
+        </svg>
+      </div>
+      <span style="font-weight:700;font-size:1.1rem;color:#1e0a3c;">CreaNova</span>
+    </a>
+    <!-- Desktop Nav -->
+    <div class="hidden lg:flex items-center" style="gap:2px;">
+      <a href="#beranda"  class="pub-nav-link nav-anchor">Beranda</a>
+      <a href="#tentang"  class="pub-nav-link nav-anchor">Tentang</a>
+      <a href="#produk"   class="pub-nav-link nav-anchor">CreaAI</a>
+      <a href="#fitur"    class="pub-nav-link nav-anchor">Fitur</a>
+      <a href="#cara-kerja" class="pub-nav-link nav-anchor">Cara Kerja</a>
+      <a href="#academy"  class="pub-nav-link nav-anchor">Academy</a>
+      <a href="#kontak"   class="pub-nav-link nav-anchor">Kontak</a>
+      <a href="dashboard.html" style="margin-left:8px;padding:8px 14px;border-radius:8px;font-size:0.875rem;font-weight:600;color:#5b3fd4;text-decoration:none;">Masuk</a>
+    </div>
+    <a href="dashboard.html" class="hidden lg:flex btn btn-primary btn-sm" style="margin-left:8px;">Mulai Gunakan CreaAI</a>
+    <!-- Hamburger -->
+    <button onclick="toggleNav()" class="lg:hidden" style="background:none;border:none;cursor:pointer;padding:8px;border-radius:8px;">
+      <svg id="hamburgerIcon" width="22" height="22" fill="none" stroke="#3d2b8a" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="19" y2="6"/><line x1="3" y1="12" x2="19" y2="12"/><line x1="3" y1="18" x2="19" y2="18"/></svg>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" style="display:none;border-top:1px solid #f0eaff;background:white;padding:16px 28px 20px;">
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:16px;">
+      <a href="#beranda"  onclick="closeNav()" class="pub-nav-link nav-anchor">Beranda</a>
+      <a href="#tentang"  onclick="closeNav()" class="pub-nav-link nav-anchor">Tentang CreaNova</a>
+      <a href="#produk"   onclick="closeNav()" class="pub-nav-link nav-anchor">CreaAI</a>
+      <a href="#fitur"    onclick="closeNav()" class="pub-nav-link nav-anchor">Fitur</a>
+      <a href="#cara-kerja" onclick="closeNav()" class="pub-nav-link nav-anchor">Cara Kerja</a>
+      <a href="#academy"  onclick="closeNav()" class="pub-nav-link nav-anchor">Academy</a>
+      <a href="#kontak"   onclick="closeNav()" class="pub-nav-link nav-anchor">Kontak</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <a href="dashboard.html" style="display:block;text-align:center;padding:10px;border:1.5px solid #ddd6fe;border-radius:12px;font-size:0.875rem;font-weight:600;color:#5b3fd4;text-decoration:none;">Masuk</a>
+      <a href="dashboard.html" class="btn btn-primary" style="display:flex;justify-content:center;">Mulai Gunakan CreaAI</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="beranda" style="min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative;overflow:hidden;">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="Digital circuit board futuristic Technology background Video - Free 4K Stock Footage_2160p.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <!-- Decorative circles -->
+  <div style="position:absolute;z-index:1;top:-120px;right:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,216,0.15),transparent);pointer-events:none;"></div>
+  <div style="position:absolute;z-index:1;bottom:-80px;left:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(91,63,212,0.12),transparent);pointer-events:none;"></div>
+
+  <div class="hero-content" style="max-width:1400px;margin:0 auto;padding:80px 40px;width:100%;">
+    <div class="hero-grid" style="display:grid;grid-template-columns:200px 1fr 1fr;gap:56px;align-items:center;">
+
+      <!-- Far Left: Large CreaNova Logo -->
+      <div class="animate-fade hidden lg:flex" style="flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:160px;height:160px;filter:drop-shadow(0 0 28px rgba(196,176,244,0.22));">
+          <path d="M160 52 C140 22,68 14,42 52 C20 80,20 120,42 148 C68 186,140 178,160 148 L148 136 C130 158,76 164,58 140 C40 118,40 82,58 60 C76 36,130 42,148 64 Z" fill="white"/>
+          <line x1="148" y1="68" x2="174" y2="50" stroke="white" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="180" cy="46" r="10" fill="white"/>
+          <line x1="148" y1="132" x2="174" y2="150" stroke="white" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="180" cy="154" r="10" fill="white"/>
+          <path d="M100 74 L106.5 93.5 L126 100 L106.5 106.5 L100 126 L93.5 106.5 L74 100 L93.5 93.5 Z" fill="white"/>
+        </svg>
+        <span style="font-size:1.1rem;font-weight:700;color:white;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">CreaNova</span>
+      </div>
+
+      <!-- Middle: Copy -->
+      <div class="animate-fade">
+        <div class="hero-badge" style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:20px;background:rgba(124,92,216,0.30);border:1px solid rgba(224,214,255,0.42);margin-bottom:24px;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#a78bfa;display:inline-block;"></span>
+          <span style="font-size:0.8rem;font-weight:600;color:#c4b0f4;letter-spacing:0.04em;">AI untuk UMKM Indonesia</span>
+        </div>
+        <h1 style="font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:white;line-height:1.18;margin-bottom:24px;">
+          Kembangkan Bisnis Anda<br/>
+          <span>dengan Teknologi AI.</span>
+        </h1>
+        <p style="font-size:1rem;color:#ffffff;line-height:1.75;margin-bottom:36px;max-width:460px;">
+          CreaNova menghadirkan solusi teknologi AI yang membantu UMKM bekerja lebih cerdas, mengembangkan pemasaran, dan membangun bisnis dengan lebih efektif melalui platform CreaAI.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px;">
+          <a href="dashboard.html" class="btn btn-primary btn-lg">Jelajahi CreaAI</a>
+          <a href="#academy" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-size:0.95rem;font-weight:600;color:white;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.18);text-decoration:none;transition:all 0.2s;">Lihat Program Kami</a>
+        </div>
+        <!-- Stats -->
+        <div class="hero-stats" style="display:flex;align-items:center;gap:0;flex-wrap:wrap;">
+          <div style="text-align:center;padding:0 24px 0 0;">
+            <div style="font-size:1.75rem;font-weight:800;color:white;">500+</div>
+            <div style="font-size:0.75rem;color:rgba(196,176,244,0.6);margin-top:2px;">Pengguna UMKM</div>
+          </div>
+          <div style="width:1px;height:40px;background:rgba(255,255,255,0.12);margin-right:24px;"></div>
+          <div style="text-align:center;padding:0 24px 0 0;">
+            <div style="font-size:1.75rem;font-weight:800;color:white;">6</div>
+            <div style="font-size:0.75rem;color:rgba(196,176,244,0.6);margin-top:2px;">AI Agent</div>
+          </div>
+          <div style="width:1px;height:40px;background:rgba(255,255,255,0.12);margin-right:24px;"></div>
+          <div style="text-align:center;">
+            <div style="font-size:1.75rem;font-weight:800;color:white;">10K+</div>
+            <div style="font-size:0.75rem;color:rgba(196,176,244,0.6);margin-top:2px;">Konten Dihasilkan</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Dashboard Preview -->
+      <div class="hidden lg:block animate-float">
+        <div style="border-radius:20px;overflow:hidden;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);box-shadow:0 32px 80px rgba(0,0,0,0.3);">
+          <!-- Window bar -->
+          <div style="display:flex;align-items:center;gap:6px;padding:12px 16px;background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.07);">
+            <div style="width:10px;height:10px;border-radius:50%;background:#ff6b6b;opacity:0.7;"></div>
+            <div style="width:10px;height:10px;border-radius:50%;background:#ffd93d;opacity:0.7;"></div>
+            <div style="width:10px;height:10px;border-radius:50%;background:#6bcb77;opacity:0.7;"></div>
+            <span style="font-size:0.72rem;color:rgba(196,176,244,0.5);margin-left:8px;font-family:monospace;">CreaAI — Dashboard</span>
+          </div>
+          <div style="padding:20px;">
+            <!-- Header -->
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+              <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2d1a6e,#6d28d9);display:flex;align-items:center;justify-content:center;padding:8px;flex-shrink:0;box-shadow:0 2px 8px rgba(91,63,212,0.35);">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                  <path d="M160 52 C140 22,68 14,42 52 C20 80,20 120,42 148 C68 186,140 178,160 148 L148 136 C130 158,76 164,58 140 C40 118,40 82,58 60 C76 36,130 42,148 64 Z" fill="white"/>
+                  <line x1="148" y1="68" x2="174" y2="50" stroke="white" stroke-width="9" stroke-linecap="round"/>
+                  <circle cx="180" cy="46" r="10" fill="white"/>
+                  <line x1="148" y1="132" x2="174" y2="150" stroke="white" stroke-width="9" stroke-linecap="round"/>
+                  <circle cx="180" cy="154" r="10" fill="white"/>
+                  <path d="M100 74 L106.5 93.5 L126 100 L106.5 106.5 L100 126 L93.5 106.5 L74 100 L93.5 93.5 Z" fill="white"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:700;color:white;">Selamat datang di CreaAI</div>
+                <div style="font-size:0.72rem;color:rgba(196,176,244,0.55);">Javier Garden — Tanaman Hias</div>
+              </div>
+            </div>
+            <!-- Stats grid -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.07);">
+                <div style="font-size:1.4rem;font-weight:700;color:white;">24</div>
+                <div style="font-size:0.7rem;color:rgba(196,176,244,0.55);margin-top:2px;">Total Tugas AI</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.07);">
+                <div style="font-size:1.4rem;font-weight:700;color:white;">850</div>
+                <div style="font-size:0.7rem;color:rgba(196,176,244,0.55);margin-top:2px;">Kredit Tersisa</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.07);">
+                <div style="font-size:1.4rem;font-weight:700;color:white;">47</div>
+                <div style="font-size:0.7rem;color:rgba(196,176,244,0.55);margin-top:2px;">Konten Dibuat</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.07);">
+                <div style="font-size:1.4rem;font-weight:700;color:white;">12</div>
+                <div style="font-size:0.7rem;color:rgba(196,176,244,0.55);margin-top:2px;">Konten Terjadwal</div>
+              </div>
+            </div>
+            <!-- Orchestrator status -->
+            <div style="padding:12px;border-radius:10px;background:rgba(91,63,212,0.28);border:1px solid rgba(124,92,216,0.3);margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">
+                <span style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;"></span>
+                <span style="font-size:0.75rem;font-weight:600;color:#c4b0f4;">AI Orchestrator Aktif</span>
+              </div>
+              <p style="font-size:0.78rem;color:rgba(255,255,255,0.65);">"Buat caption Instagram untuk Anthurium Jemanii..."</p>
+            </div>
+            <!-- Agent rows -->
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.05);">
+                <div style="width:26px;height:26px;border-radius:6px;background:rgba(91,63,212,0.4);display:flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+                <span style="font-size:0.78rem;color:rgba(255,255,255,0.8);flex:1;">Content Creation Agent</span>
+                <span style="font-size:0.68rem;padding:2px 8px;border-radius:6px;background:rgba(34,197,94,0.2);color:#4ade80;font-weight:600;">Selesai</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.05);">
+                <div style="width:26px;height:26px;border-radius:6px;background:rgba(91,63,212,0.4);display:flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <span style="font-size:0.78rem;color:rgba(255,255,255,0.8);flex:1;">Marketing Strategy Agent</span>
+                <span style="font-size:0.68rem;padding:2px 8px;border-radius:6px;background:rgba(251,191,36,0.2);color:#fbbf24;font-weight:600;">Berjalan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TENTANG CREANOVA
+============================================================ -->
+<section id="tentang" style="padding:96px 0;background:white;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 28px;">
+    <div style="text-align:center;margin-bottom:64px;">
+      <div class="section-label">Tentang CreaNova</div>
+      <h2 style="font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:800;color:#0f172a;margin-bottom:16px;">Lebih dari Sekadar Aplikasi AI</h2>
+      <p style="font-size:1rem;color:#475569;max-width:640px;margin:0 auto;line-height:1.75;">
+        CreaNova adalah startup teknologi kreatif yang ingin menggabungkan pemanfaatan AI, edukasi bisnis, dan pengembangan ekosistem pengguna untuk membantu UMKM serta pengusaha pemula di Indonesia.
+      </p>
+    </div>
+
+    <!-- Visi & Misi -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:56px;" class="lg:grid-cols-2 grid-cols-1">
+      <div style="padding:32px;border-radius:20px;background:linear-gradient(135deg,#1e0a3c,#3d2b8a);color:white;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(196,176,244,0.6);margin-bottom:12px;">Visi</div>
+        <p style="font-size:1rem;line-height:1.75;color:rgba(255,255,255,0.9);">Menjadi perusahaan teknologi kreatif yang membantu masyarakat dan pelaku UMKM memanfaatkan kecerdasan buatan untuk membangun, mengembangkan, dan meningkatkan produktivitas bisnis.</p>
+      </div>
+      <div style="padding:32px;border-radius:20px;background:#f8f5ff;border:1px solid #ede9ff;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7c5cd8;margin-bottom:12px;">Misi</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.88rem;color:#334155;line-height:1.55;">
+            <span style="width:18px;height:18px;border-radius:50%;background:#5b3fd4;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;"><svg width="10" height="10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Mengembangkan solusi AI yang mudah digunakan untuk UMKM
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.88rem;color:#334155;line-height:1.55;">
+            <span style="width:18px;height:18px;border-radius:50%;background:#5b3fd4;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;"><svg width="10" height="10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Mengintegrasikan berbagai kemampuan AI melalui konsep Orchestration
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.88rem;color:#334155;line-height:1.55;">
+            <span style="width:18px;height:18px;border-radius:50%;background:#5b3fd4;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;"><svg width="10" height="10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Meningkatkan pemahaman masyarakat terhadap AI melalui edukasi
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.88rem;color:#334155;line-height:1.55;">
+            <span style="width:18px;height:18px;border-radius:50%;background:#5b3fd4;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;"><svg width="10" height="10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Membangun ekosistem pengguna yang saling belajar dan berkembang
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3 Fondasi -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <div class="pillar-card">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#f0eaff,#ddd6fe);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="26" height="26" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#7c5cd8;margin-bottom:8px;">Fondasi 01</div>
+        <h3 style="font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:10px;">Produk Teknologi</h3>
+        <p style="font-size:0.875rem;color:#475569;line-height:1.7;">CreaAI sebagai platform AI Agent Orchestration yang mengintegrasikan berbagai kemampuan AI untuk membantu pekerjaan bisnis UMKM dalam satu sistem kerja yang terarah.</p>
+      </div>
+      <div class="pillar-card" style="background:linear-gradient(135deg,#3d2b8a,#5b3fd4);border:none;">
+        <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="26" height="26" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(196,176,244,0.6);margin-bottom:8px;">Fondasi 02</div>
+        <h3 style="font-size:1.15rem;font-weight:700;color:white;margin-bottom:10px;">Edukasi Bisnis</h3>
+        <p style="font-size:0.875rem;color:rgba(196,176,244,0.8);line-height:1.7;">Program kelas gratis dan bootcamp berbayar untuk meningkatkan pemahaman masyarakat dalam memanfaatkan AI dan menerapkan teknologi untuk kebutuhan bisnis nyata.</p>
+      </div>
+      <div class="pillar-card">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#f0eaff,#ddd6fe);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="26" height="26" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#7c5cd8;margin-bottom:8px;">Fondasi 03</div>
+        <h3 style="font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:10px;">Ekosistem UMKM</h3>
+        <p style="font-size:0.875rem;color:#475569;line-height:1.7;">Ekosistem pengguna yang terdiri dari pelaku UMKM, peserta pelatihan, alumni program, dan komunitas yang saling belajar serta mengembangkan bisnis bersama teknologi AI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRODUK: CREAAI
+============================================================ -->
+<section id="produk" style="padding:96px 0;background:linear-gradient(135deg,#f8f5ff 0%,#f0eaff 100%);">
+  <div style="max-width:1280px;margin:0 auto;padding:0 28px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <div>
+        <div class="section-label">Produk Utama</div>
+        <h2 style="font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:800;color:#0f172a;margin-bottom:8px;">CreaAI</h2>
+        <p style="font-size:1.15rem;font-weight:600;color:#5b3fd4;margin-bottom:6px;">Your AI Business Assistant</p>
+        <p style="font-size:1rem;color:#475569;margin-bottom:20px;font-style:italic;">"Satu Platform, Banyak AI Agent, Bantu Bisnis Berkembang."</p>
+        <p style="font-size:0.9rem;color:#475569;line-height:1.8;margin-bottom:28px;">CreaAI adalah platform berbasis AI Agent Orchestration yang dirancang untuk mengintegrasikan beberapa kemampuan AI ke dalam satu sistem kerja yang terkoordinasi. Setiap Agent memiliki keahlian berbeda dan bekerja bersama melalui satu sistem utama bernama AI Orchestrator.</p>
+        <p style="font-size:0.9rem;color:#475569;line-height:1.8;margin-bottom:32px;">CreaAI tidak membangun model AI dasar sendiri dari nol, melainkan memanfaatkan dan mengorkestrasi kemampuan model AI yang telah tersedia. Tujuannya adalah mempermudah pelaku UMKM mengelola pekerjaan bisnis tanpa harus memahami teknik prompt engineering yang kompleks.</p>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px;">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="11" height="11" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p style="font-size:0.88rem;font-weight:600;color:#1e293b;margin-bottom:2px;">AI Agent Orchestration</p>
+              <p style="font-size:0.83rem;color:#64748b;">Beberapa AI Agent bekerja secara terkoordinasi dalam satu sistem</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="11" height="11" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p style="font-size:0.88rem;font-weight:600;color:#1e293b;margin-bottom:2px;">Tanpa Prompt Engineering Rumit</p>
+              <p style="font-size:0.83rem;color:#64748b;">Ceritakan kebutuhan bisnis Anda, AI Orchestrator yang mengarahkan</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="11" height="11" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p style="font-size:0.88rem;font-weight:600;color:#1e293b;margin-bottom:2px;">Antarmuka Bahasa Indonesia</p>
+              <p style="font-size:0.83rem;color:#64748b;">Dirancang khusus agar mudah digunakan oleh pelaku UMKM Indonesia</p>
+            </div>
+          </div>
+        </div>
+        <a href="dashboard.html" class="btn btn-primary btn-lg">Jelajahi CreaAI</a>
+      </div>
+      <!-- AI Orchestration visual -->
+      <div>
+        <div style="background:white;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(91,63,212,0.15);border:1px solid #f0eaff;">
+          <div style="text-align:center;margin-bottom:24px;">
+            <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#3d2b8a,#7c5cd8);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+              <svg width="28" height="28" viewBox="0 0 200 200" fill="none"><path d="M160 52 C140 22,68 14,42 52 C20 80,20 120,42 148 C68 186,140 178,160 148 L148 136 C130 158,76 164,58 140 C40 118,40 82,58 60 C76 36,130 42,148 64 Z" fill="white"/><path d="M100 74 L106.5 93.5 L126 100 L106.5 106.5 L100 126 L93.5 106.5 L74 100 L93.5 93.5 Z" fill="white"/></svg>
+            </div>
+            <p style="font-weight:700;color:#0f172a;font-size:0.95rem;">AI Orchestrator</p>
+            <p style="font-size:0.78rem;color:#94a3b8;margin-top:3px;">Menganalisis instruksi & mengarahkan Agent</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+            <div style="text-align:center;padding:14px 8px;border-radius:12px;background:#f8f5ff;border:1px solid #ede9ff;">
+              <div style="font-size:0.78rem;font-weight:600;color:#5b3fd4;">Business</div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">Understanding</div>
+            </div>
+            <div style="text-align:center;padding:14px 8px;border-radius:12px;background:#f8f5ff;border:1px solid #ede9ff;">
+              <div style="font-size:0.78rem;font-weight:600;color:#5b3fd4;">Marketing</div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">Strategy</div>
+            </div>
+            <div style="text-align:center;padding:14px 8px;border-radius:12px;background:#f8f5ff;border:1px solid #ede9ff;">
+              <div style="font-size:0.78rem;font-weight:600;color:#5b3fd4;">Content</div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">Creation</div>
+            </div>
+            <div style="text-align:center;padding:14px 8px;border-radius:12px;background:#f8f5ff;border:1px solid #ede9ff;">
+              <div style="font-size:0.78rem;font-weight:600;color:#5b3fd4;">Content</div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">Planning</div>
+            </div>
+            <div style="text-align:center;padding:14px 8px;border-radius:12px;background:#f8f5ff;border:1px solid #ede9ff;">
+              <div style="font-size:0.78rem;font-weight:600;color:#5b3fd4;">Sales</div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">Assistant</div>
+            </div>
+            <div style="text-align:center;padding:14px 8px;border-radius:12px;background:#f8f5ff;border:1px solid #ede9ff;">
+              <div style="font-size:0.78rem;font-weight:600;color:#5b3fd4;">Business</div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">Analyst</div>
+            </div>
+          </div>
+          <div style="padding:14px;border-radius:12px;background:linear-gradient(135deg,#3d2b8a,#5b3fd4);text-align:center;">
+            <p style="font-size:0.85rem;font-weight:600;color:white;">Hasil Terintegrasi untuk Bisnis Anda</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6 AI AGENTS
+============================================================ -->
+<section id="fitur" style="padding:96px 0;background:white;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 28px;">
+    <div style="text-align:center;margin-bottom:64px;">
+      <div class="section-label">Fitur</div>
+      <h2 style="font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:800;color:#0f172a;margin-bottom:16px;">6 AI Agent untuk Bisnis Anda</h2>
+      <p style="font-size:1rem;color:#475569;max-width:600px;margin:0 auto;line-height:1.75;">Setiap Agent memiliki keahlian khusus dan bekerja secara terkoordinasi dalam satu platform untuk membantu UMKM menyelesaikan berbagai pekerjaan bisnis.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <!-- Agent 1 -->
+      <div class="agent-feature-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#f0eaff,#ddd6fe);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <span style="font-size:0.68rem;font-weight:700;color:#7c5cd8;letter-spacing:0.06em;text-transform:uppercase;background:#f0eaff;padding:3px 10px;border-radius:6px;">Agent 01</span>
+        </div>
+        <h3 style="font-size:0.95rem;font-weight:700;color:#0f172a;margin-bottom:8px;">Business Understanding Agent</h3>
+        <p style="font-size:0.83rem;color:#475569;line-height:1.65;margin-bottom:14px;">Memahami profil bisnis, produk, target konsumen, dan karakteristik usaha secara mendalam sebagai fondasi bagi Agent lainnya.</p>
+        <a href="business-understanding.html" class="btn btn-secondary btn-sm" style="display:inline-flex;">Gunakan Agent</a>
+      </div>
+      <!-- Agent 2 -->
+      <div class="agent-feature-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <span style="font-size:0.68rem;font-weight:700;color:#7c5cd8;letter-spacing:0.06em;text-transform:uppercase;background:#f0eaff;padding:3px 10px;border-radius:6px;">Agent 02</span>
+        </div>
+        <h3 style="font-size:0.95rem;font-weight:700;color:#0f172a;margin-bottom:8px;">Marketing Strategy Agent</h3>
+        <p style="font-size:0.83rem;color:#475569;line-height:1.65;margin-bottom:14px;">Merumuskan strategi pemasaran yang tepat sasaran, menentukan target pasar, positioning produk, dan rekomendasi kanal pemasaran.</p>
+        <a href="marketing-strategy.html" class="btn btn-secondary btn-sm" style="display:inline-flex;">Gunakan Agent</a>
+      </div>
+      <!-- Agent 3 -->
+      <div class="agent-feature-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <span style="font-size:0.68rem;font-weight:700;color:#7c5cd8;letter-spacing:0.06em;text-transform:uppercase;background:#f0eaff;padding:3px 10px;border-radius:6px;">Agent 03</span>
+        </div>
+        <h3 style="font-size:0.95rem;font-weight:700;color:#0f172a;margin-bottom:8px;">Content Creation Agent</h3>
+        <p style="font-size:0.83rem;color:#475569;line-height:1.65;margin-bottom:14px;">Membuat caption Instagram, deskripsi produk, naskah video, copy promosi, dan hashtag yang relevan dengan bisnis Anda.</p>
+        <a href="content-creation.html" class="btn btn-secondary btn-sm" style="display:inline-flex;">Gunakan Agent</a>
+      </div>
+      <!-- Agent 4 -->
+      <div class="agent-feature-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#fef9c3,#fde68a);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" fill="none" stroke="#d97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <span style="font-size:0.68rem;font-weight:700;color:#7c5cd8;letter-spacing:0.06em;text-transform:uppercase;background:#f0eaff;padding:3px 10px;border-radius:6px;">Agent 04</span>
+        </div>
+        <h3 style="font-size:0.95rem;font-weight:700;color:#0f172a;margin-bottom:8px;">Content Planning Agent</h3>
+        <p style="font-size:0.83rem;color:#475569;line-height:1.65;margin-bottom:14px;">Menyusun kalender konten bulanan, jadwal publikasi, pengelompokan konten berdasarkan tema, dan rencana pemasaran mingguan.</p>
+        <a href="content-planning.html" class="btn btn-secondary btn-sm" style="display:inline-flex;">Gunakan Agent</a>
+      </div>
+      <!-- Agent 5 -->
+      <div class="agent-feature-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#fce7f3,#fbcfe8);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" fill="none" stroke="#db2777" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <span style="font-size:0.68rem;font-weight:700;color:#7c5cd8;letter-spacing:0.06em;text-transform:uppercase;background:#f0eaff;padding:3px 10px;border-radius:6px;">Agent 05</span>
+        </div>
+        <h3 style="font-size:0.95rem;font-weight:700;color:#0f172a;margin-bottom:8px;">Sales Assistant Agent</h3>
+        <p style="font-size:0.83rem;color:#475569;line-height:1.65;margin-bottom:14px;">Membantu menyusun penawaran produk, draft percakapan penjualan, pendekatan kepada calon pelanggan, dan pesan tindak lanjut.</p>
+        <a href="sales-agent.html" class="btn btn-secondary btn-sm" style="display:inline-flex;">Gunakan Agent</a>
+      </div>
+      <!-- Agent 6 -->
+      <div class="agent-feature-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#ddd6fe,#c4b0f4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <span style="font-size:0.68rem;font-weight:700;color:#7c5cd8;letter-spacing:0.06em;text-transform:uppercase;background:#f0eaff;padding:3px 10px;border-radius:6px;">Agent 06</span>
+        </div>
+        <h3 style="font-size:0.95rem;font-weight:700;color:#0f172a;margin-bottom:8px;">Business Analyst Agent</h3>
+        <p style="font-size:0.83rem;color:#475569;line-height:1.65;margin-bottom:14px;">Membantu memahami informasi bisnis, menganalisis performa produk, memberikan insight sederhana, dan rekomendasi pengembangan usaha.</p>
+        <a href="business-analyst.html" class="btn btn-secondary btn-sm" style="display:inline-flex;">Gunakan Agent</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="agent-workspace.html" class="btn btn-primary btn-lg">Mulai dengan AI Workspace</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CARA KERJA
+============================================================ -->
+<section id="cara-kerja" style="padding:96px 0;background:linear-gradient(145deg,#1e0a3c 0%,#2d1b69 50%,#3d2b8a 100%);">
+  <div style="max-width:1280px;margin:0 auto;padding:0 28px;">
+    <div style="text-align:center;margin-bottom:64px;">
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:20px;font-size:0.75rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;background:rgba(124,92,216,0.2);color:#c4b0f4;border:1px solid rgba(196,176,244,0.2);margin-bottom:16px;">Cara Kerja</div>
+      <h2 style="font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:800;color:white;margin-bottom:16px;">Bagaimana CreaAI Bekerja</h2>
+      <p style="font-size:1rem;color:rgba(196,176,244,0.75);max-width:560px;margin:0 auto;line-height:1.75;">Dari instruksi sederhana menjadi hasil yang dapat langsung Anda gunakan untuk bisnis.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div class="step-card"><div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:white;margin-bottom:14px;">01</div><h3 style="font-size:0.95rem;font-weight:700;color:white;margin-bottom:8px;">Input Informasi Bisnis</h3><p style="font-size:0.83rem;color:rgba(196,176,244,0.7);line-height:1.65;">Ceritakan bisnis Anda dan pekerjaan yang ingin diselesaikan melalui antarmuka percakapan yang sederhana.</p></div>
+      <div class="step-card"><div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:white;margin-bottom:14px;">02</div><h3 style="font-size:0.95rem;font-weight:700;color:white;margin-bottom:8px;">AI Orchestrator Memahami</h3><p style="font-size:0.83rem;color:rgba(196,176,244,0.7);line-height:1.65;">Sistem menganalisis instruksi Anda dan memahami konteks bisnis untuk memilih pendekatan yang paling tepat.</p></div>
+      <div class="step-card"><div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:white;margin-bottom:14px;">03</div><h3 style="font-size:0.95rem;font-weight:700;color:white;margin-bottom:8px;">Pemilihan AI Agent</h3><p style="font-size:0.83rem;color:rgba(196,176,244,0.7);line-height:1.65;">Orchestrator memilih satu atau beberapa AI Agent yang paling relevan dengan kebutuhan bisnis Anda.</p></div>
+      <div class="step-card"><div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:white;margin-bottom:14px;">04</div><h3 style="font-size:0.95rem;font-weight:700;color:white;margin-bottom:8px;">Agent Menjalankan Tugas</h3><p style="font-size:0.83rem;color:rgba(196,176,244,0.7);line-height:1.65;">Setiap Agent bekerja sesuai bidang keahliannya secara terkoordinasi untuk menyelesaikan tugas.</p></div>
+      <div class="step-card"><div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:white;margin-bottom:14px;">05</div><h3 style="font-size:0.95rem;font-weight:700;color:white;margin-bottom:8px;">Hasil Digabungkan</h3><p style="font-size:0.83rem;color:rgba(196,176,244,0.7);line-height:1.65;">Output dari setiap Agent digabungkan menjadi satu hasil yang komprehensif dan terstruktur.</p></div>
+      <div class="step-card" style="background:rgba(91,63,212,0.25);border-color:rgba(124,92,216,0.35);"><div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:white;margin-bottom:14px;">06</div><h3 style="font-size:0.95rem;font-weight:700;color:white;margin-bottom:8px;">Anda Mendapat Hasilnya</h3><p style="font-size:0.83rem;color:rgba(196,176,244,0.7);line-height:1.65;">Tinjau, salin, simpan, atau kirim hasil ke Content Planner untuk digunakan langsung dalam bisnis Anda.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ACADEMY
+============================================================ -->
+<section id="academy" style="padding:96px 0;background:white;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 28px;">
+    <div style="text-align:center;margin-bottom:64px;">
+      <div class="section-label">Program Edukasi</div>
+      <h2 style="font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:800;color:#0f172a;margin-bottom:16px;">CreaNova Academy</h2>
+      <p style="font-size:1rem;color:#475569;max-width:600px;margin:0 auto;line-height:1.75;">Program edukasi CreaNova dirancang khusus untuk membantu pelaku UMKM memahami dan memanfaatkan teknologi AI dalam mengembangkan bisnis mereka.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:36px;">
+      <!-- Free Class -->
+      <div style="border-radius:24px;overflow:hidden;border:1.5px solid #5b3fd4;background:white;">
+        <div style="height:5px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);"></div>
+        <div style="padding:32px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <span style="padding:4px 12px;border-radius:6px;font-size:0.75rem;font-weight:700;background:#dcfce7;color:#166534;">GRATIS</span>
+            <span style="font-size:0.85rem;font-weight:500;color:#475569;">Kelas Terbuka</span>
+          </div>
+          <h3 style="font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:8px;">AI for UMKM: Mulai Transformasi Bisnis Anda</h3>
+          <p style="font-size:0.875rem;color:#475569;line-height:1.7;margin-bottom:20px;">Program kelas gratis sebagai pintu masuk untuk memperkenalkan teknologi AI kepada masyarakat dan pelaku UMKM. Bukan hanya media promosi, tetapi memberikan manfaat nyata kepada peserta.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:#334155;"><svg width="14" height="14" fill="none" stroke="#5b3fd4" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Pengenalan AI untuk UMKM</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:#334155;"><svg width="14" height="14" fill="none" stroke="#5b3fd4" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Pemanfaatan AI untuk pemasaran dan penjualan</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:#334155;"><svg width="14" height="14" fill="none" stroke="#5b3fd4" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Praktik pembuatan konten dengan AI</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:#334155;"><svg width="14" height="14" fill="none" stroke="#5b3fd4" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Demo langsung menggunakan CreaAI</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:#334155;"><svg width="14" height="14" fill="none" stroke="#5b3fd4" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Sertifikat dari CreaNova*</div>
+          </div>
+          <a href="academy.html" class="btn btn-primary" style="display:flex;justify-content:center;width:100%;box-sizing:border-box;">Daftar Sekarang — Gratis</a>
+          <p style="font-size:0.72rem;color:#94a3b8;text-align:center;margin-top:10px;">*Sertifikat dari CreaNova, bukan sertifikasi profesi terakreditasi nasional</p>
+        </div>
+      </div>
+      <!-- Bootcamp -->
+      <div style="border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#1e0a3c,#3d2b8a);">
+        <div style="padding:32px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <span style="padding:4px 12px;border-radius:6px;font-size:0.75rem;font-weight:700;background:rgba(196,176,244,0.2);color:#c4b0f4;">BOOTCAMP</span>
+            <span style="font-size:0.85rem;font-weight:500;color:rgba(196,176,244,0.6);">Program Berbayar</span>
+          </div>
+          <h3 style="font-size:1.15rem;font-weight:700;color:white;margin-bottom:8px;">Build Your Business with CreaAI</h3>
+          <p style="font-size:0.875rem;color:rgba(196,176,244,0.75);line-height:1.7;margin-bottom:20px;">Program bootcamp praktis untuk membantu peserta menemukan peluang bisnis, membangun konsep usaha, dan mengembangkan bisnis menggunakan AI Agent CreaAI. <em>Learn AI, Build Your Business, and Grow with CreaAI.</em></p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(196,176,244,0.85);"><svg width="14" height="14" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>8 Modul Project-Based Learning</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(196,176,244,0.85);"><svg width="14" height="14" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Praktik langsung dengan CreaAI</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(196,176,244,0.85);"><svg width="14" height="14" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Proyek berdasarkan bisnis peserta sendiri</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(196,176,244,0.85);"><svg width="14" height="14" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Sertifikat Kelulusan CreaNova</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(196,176,244,0.85);"><svg width="14" height="14" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Dukungan mentor dan komunitas</div>
+          </div>
+          <a href="academy.html#bootcamp" style="display:flex;justify-content:center;padding:12px 20px;border-radius:12px;font-size:0.9rem;font-weight:600;color:white;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.2);text-decoration:none;transition:all 0.2s;width:100%;box-sizing:border-box;">Lihat Detail Bootcamp</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <a href="academy.html" class="btn btn-secondary btn-lg">Jelajahi Program Edukasi</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KONTAK / CTA
+============================================================ -->
+<section id="kontak" style="padding:80px 0;background:linear-gradient(135deg,#f8f5ff,#f0eaff);">
+  <div style="max-width:760px;margin:0 auto;padding:0 28px;text-align:center;">
+    <div class="section-label">Mulai Sekarang</div>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#0f172a;margin-bottom:16px;">Siap Mengembangkan Bisnis dengan CreaAI?</h2>
+    <p style="font-size:1rem;color:#475569;margin-bottom:32px;line-height:1.75;">Bergabunglah dengan ratusan pelaku UMKM yang telah menggunakan CreaAI untuk mengembangkan pemasaran dan bisnis mereka melalui teknologi AI.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+      <a href="dashboard.html" class="btn btn-primary btn-lg">Mulai Gratis Sekarang</a>
+      <a href="mailto:hello@creanova.id" class="btn btn-secondary btn-lg">Hubungi Kami</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer style="background:#1e0a3c;padding:56px 0 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 28px;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;">
+      <div>
+        <a href="index.html" class="logo-mark" style="margin-bottom:16px;display:inline-flex;">
+          <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b3fd4,#8b5cf6);display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 200 200" fill="none"><path d="M160 52 C140 22,68 14,42 52 C20 80,20 120,42 148 C68 186,140 178,160 148 L148 136 C130 158,76 164,58 140 C40 118,40 82,58 60 C76 36,130 42,148 64 Z" fill="white"/><path d="M100 74 L106.5 93.5 L126 100 L106.5 106.5 L100 126 L93.5 106.5 L74 100 L93.5 93.5 Z" fill="white"/></svg>
+          </div>
+          <span style="font-weight:700;font-size:1.05rem;color:white;margin-left:10px;">CreaNova</span>
+        </a>
+        <p style="font-size:0.85rem;color:rgba(196,176,244,0.55);line-height:1.75;margin-bottom:20px;max-width:340px;">Startup teknologi kreatif yang menggabungkan AI, edukasi, dan ekosistem bisnis untuk membantu UMKM Indonesia berkembang bersama teknologi.</p>
+        <p style="font-size:0.82rem;font-style:italic;color:rgba(196,176,244,0.4);">CreaNova — Empowering Businesses Through AI, Education, and Innovation.</p>
+      </div>
+      <div>
+        <h4 style="font-size:0.8rem;font-weight:700;color:white;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">CreaAI</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="agent-workspace.html" style="font-size:0.85rem;color:rgba(196,176,244,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c4b0f4'" onmouseout="this.style.color='rgba(196,176,244,0.55)'">AI Workspace</a></li>
+          <li><a href="#fitur"              style="font-size:0.85rem;color:rgba(196,176,244,0.55);text-decoration:none;">AI Agent</a></li>
+          <li><a href="credit-usage.html"   style="font-size:0.85rem;color:rgba(196,176,244,0.55);text-decoration:none;">Paket & Harga</a></li>
+          <li><a href="dashboard.html"      style="font-size:0.85rem;color:rgba(196,176,244,0.55);text-decoration:none;">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:0.8rem;font-weight:700;color:white;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Academy</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="academy.html"          style="font-size:0.85rem;color:rgba(196,176,244,0.55);text-decoration:none;">Kelas Gratis</a></li>
+          <li><a href="academy.html#bootcamp" style="font-size:0.85rem;color:rgba(196,176,244,0.55);text-decoration:none;">Bootcamp</a></li>
+          <li><a href="#kontak"               style="font-size:0.85rem;color:rgba(196,176,244,0.55);text-decoration:none;">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08);padding:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <p style="font-size:0.78rem;color:rgba(196,176,244,0.35);">&copy; 2024 CreaNova. Hak cipta dilindungi undang-undang.</p>
+      <p style="font-size:0.78rem;color:rgba(196,176,244,0.35);">Prototype Demo — Bukan produk rilis resmi</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleNav() {
+  const menu = document.getElementById('mobileMenu');
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+function closeNav() {
+  document.getElementById('mobileMenu').style.display = 'none';
+}
+// Scroll spy
+const anchors = ['beranda','tentang','produk','fitur','cara-kerja','academy','kontak'];
+window.addEventListener('scroll', () => {
+  let current = '';
+  anchors.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 90) current = id;
+  });
+  document.querySelectorAll('.nav-anchor').forEach(a => {
+    const active = a.getAttribute('href') === '#' + current;
+    a.style.color = active ? '#3d2b8a' : '';
+    a.style.background = active ? '#f0eaff' : '';
+  });
+});
+// Responsive grid fix
+function applyGridFix() {
+  const cols2 = document.querySelectorAll('[style*="grid-template-columns:1fr 1fr"]');
+  cols2.forEach(el => {
+    if (window.innerWidth < 768) el.style.gridTemplateColumns = '1fr';
+    else el.style.gridTemplateColumns = '1fr 1fr';
+  });
+  const cols3 = document.querySelectorAll('[style*="grid-template-columns:repeat(3,1fr)"]');
+  cols3.forEach(el => {
+    if (window.innerWidth < 640) el.style.gridTemplateColumns = '1fr';
+    else if (window.innerWidth < 1024) el.style.gridTemplateColumns = 'repeat(2,1fr)';
+    else el.style.gridTemplateColumns = 'repeat(3,1fr)';
+  });
+}
+window.addEventListener('resize', applyGridFix);
+applyGridFix();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Content Planning Agent — CreaAI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="content-planning" data-title="Content Planning Agent">
+<div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99;"></div>
+<div class="dashboard-layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="dashboard-main">
+    <div id="topbar" class="topbar"></div>
+    <main class="page-content">
+      <div class="badge badge-demo mb-4" style="display:inline-flex;">⚠️ Status "Published" hanya simulasi — Konten tidak benar-benar dipublikasikan ke media sosial</div>
+
+      <!-- Header Row -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h1 style="font-size:1.2rem;font-weight:700;color:#0f172a;">Content Planning</h1>
+          <p style="font-size:0.85rem;color:#94a3b8;" id="monthLabel">November 2024</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button onclick="prevMonth()" class="btn btn-ghost btn-sm">← Sebelumnya</button>
+          <button onclick="nextMonth()" class="btn btn-ghost btn-sm">Berikutnya →</button>
+          <button onclick="openAddModal()" class="btn btn-primary btn-sm">+ Tambah Konten</button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;"><span class="cal-event draft" style="padding:2px 8px;">Draft</span> Belum siap</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;"><span class="cal-event planned" style="padding:2px 8px;">Planned</span> Sudah direncanakan</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;"><span class="cal-event published" style="padding:2px 8px;">Published</span> (Simulasi)</div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="card p-4 mb-6">
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <!-- Content List -->
+      <div class="card p-5">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+          <h2 style="font-size:1rem;font-weight:700;color:#0f172a;">Daftar Konten</h2>
+          <div style="display:flex;gap:6px;">
+            <select id="filterStatus" class="form-select" style="width:auto;font-size:0.82rem;padding:6px 10px;" onchange="renderContentList()">
+              <option value="">Semua Status</option>
+              <option value="draft">Draft</option>
+              <option value="planned">Planned</option>
+              <option value="published">Published (Sim.)</option>
+            </select>
+          </div>
+        </div>
+        <div id="contentList"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+let currentYear = 2024, currentMonth = 10; // 0-indexed (10 = Nov)
+
+function getDateKey(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  let html = days.map(d => `<div class="cal-header">${d}</div>`).join('');
+
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth+1, 0).getDate();
+  const today = new Date();
+
+  // Prev month padding
+  const prevDays = new Date(currentYear, currentMonth, 0).getDate();
+  for (let i = firstDay-1; i >= 0; i--) {
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${prevDays-i}</div></div>`;
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = getDateKey(currentYear, currentMonth, d);
+    const isToday = today.getDate()===d && today.getMonth()===currentMonth && today.getFullYear()===currentYear;
+    const events = MOCK.contentCalendar[key] || [];
+    const evHTML = events.slice(0,2).map(e =>
+      `<div class="cal-event ${e.status}" onclick="editContent('${key}',0)" title="${e.title}">${e.title.substring(0,18)}${e.title.length>18?'…':''}</div>`
+    ).join('');
+    html += `<div class="cal-day${isToday?' today':''}" onclick="openAddModal('${key}')">
+      <div class="cal-day-num">${d}</div>
+      ${evHTML}
+      ${events.length>2 ? `<div style="font-size:0.65rem;color:#94a3b8;margin-top:2px;">+${events.length-2} lagi</div>` : ''}
+    </div>`;
+  }
+
+  // Next month padding
+  const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+  for (let d = 1; d <= totalCells - firstDay - daysInMonth; d++) {
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${d}</div></div>`;
+  }
+
+  grid.innerHTML = html;
+  document.getElementById('monthLabel').textContent = new Date(currentYear, currentMonth).toLocaleDateString('id-ID', { month:'long', year:'numeric' });
+  renderContentList();
+}
+
+function prevMonth() { if (currentMonth === 0) { currentMonth=11; currentYear--; } else currentMonth--; renderCalendar(); }
+function nextMonth() { if (currentMonth === 11) { currentMonth=0; currentYear++; } else currentMonth++; renderCalendar(); }
+
+function renderContentList() {
+  const list = document.getElementById('contentList');
+  const filterStatus = document.getElementById('filterStatus').value;
+
+  // Collect all events for current month
+  let allEvents = [];
+  for (let d = 1; d <= 31; d++) {
+    const key = getDateKey(currentYear, currentMonth, d);
+    const events = MOCK.contentCalendar[key] || [];
+    events.forEach((e, idx) => allEvents.push({ ...e, key, idx, date: `${d} ${new Date(currentYear,currentMonth).toLocaleDateString('id-ID',{month:'short'})}` }));
+  }
+
+  if (filterStatus) allEvents = allEvents.filter(e => e.status === filterStatus || (filterStatus === 'published' && e.status === 'published'));
+
+  if (!allEvents.length) {
+    list.innerHTML = `<div style="text-align:center;padding:32px;color:#94a3b8;"><div style="font-size:2.5rem;margin-bottom:8px;">📅</div><p>Belum ada konten untuk bulan ini.</p><button onclick="openAddModal()" class="btn btn-primary btn-sm mt-3">+ Tambah Konten</button></div>`;
+    return;
+  }
+
+  const statusColors = { draft:'badge-amber', planned:'badge-blue', published:'badge-green' };
+  const statusLabels = { draft:'Draft', planned:'Planned', published:'Published (Sim.)' };
+  list.innerHTML = allEvents.map(e => `
+    <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid #f1f5f9;margin-bottom:6px;background:white;" class="hover:bg-gray-50 transition-all">
+      <div style="width:48px;text-align:center;flex-shrink:0;">
+        <div style="font-size:1.1rem;">${e.platform==='Instagram'?'📸':e.platform==='WhatsApp'?'💬':e.platform==='YouTube'?'🎬':e.platform==='Marketplace'?'🛒':'📱'}</div>
+        <div style="font-size:0.7rem;color:#94a3b8;">${e.date}</div>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:600;font-size:0.875rem;color:#1e293b;">${e.title}</div>
+        <div style="font-size:0.78rem;color:#94a3b8;margin-top:2px;">${e.platform}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span class="badge ${statusColors[e.status]||'badge-gray'}">${statusLabels[e.status]||e.status}</span>
+        <button onclick="changeStatus('${e.key}',${e.idx})" class="btn btn-ghost btn-sm" style="font-size:0.75rem;">Ubah Status</button>
+        <button onclick="deleteContent('${e.key}',${e.idx})" class="btn btn-ghost btn-sm" style="font-size:0.75rem;color:#9a3412;">Hapus</button>
+      </div>
+    </div>`).join('');
+}
+
+function openAddModal(dateKey = '') {
+  const platforms = ['Instagram','WhatsApp','YouTube','Marketplace','Facebook'];
+  showModal('Tambah Konten Baru', `
+    <div class="space-y-3">
+      <div class="form-group"><label class="form-label">Judul Konten *</label><input type="text" id="newTitle" class="form-input" placeholder="Contoh: Caption Anthurium Jemanii"/></div>
+      <div class="form-group"><label class="form-label">Platform</label><select id="newPlatform" class="form-select">${platforms.map(p=>`<option>${p}</option>`).join('')}</select></div>
+      <div class="form-group"><label class="form-label">Status</label><select id="newStatus" class="form-select"><option value="draft">Draft</option><option value="planned">Planned</option></select></div>
+      <div class="form-group"><label class="form-label">Tanggal</label><input type="date" id="newDate" class="form-input" value="${dateKey || getDateKey(currentYear,currentMonth,new Date().getDate())}"/></div>
+    </div>`,
+    `<button onclick="closeModal()" class="btn btn-ghost btn-sm">Batal</button>
+     <button onclick="addContent()" class="btn btn-primary btn-sm">Tambah</button>`
+  );
+}
+
+function addContent() {
+  const title = document.getElementById('newTitle').value.trim();
+  const platform = document.getElementById('newPlatform').value;
+  const status = document.getElementById('newStatus').value;
+  const date = document.getElementById('newDate').value;
+  if (!title || !date) { showToast('Lengkapi judul dan tanggal', 'error'); return; }
+  if (!MOCK.contentCalendar[date]) MOCK.contentCalendar[date] = [];
+  MOCK.contentCalendar[date].push({ title, platform, status });
+  saveData();
+  closeModal();
+  renderCalendar();
+  showToast('Konten ditambahkan!', 'success');
+}
+
+function changeStatus(key, idx) {
+  const events = MOCK.contentCalendar[key];
+  if (!events || !events[idx]) return;
+  const statuses = ['draft','planned','published'];
+  const cur = statuses.indexOf(events[idx].status);
+  events[idx].status = statuses[(cur+1) % statuses.length];
+  saveData(); renderCalendar();
+  showToast(`Status diubah ke ${events[idx].status}`, 'info');
+}
+
+function deleteContent(key, idx) {
+  if (!confirm('Hapus konten ini?')) return;
+  MOCK.contentCalendar[key].splice(idx, 1);
+  if (!MOCK.contentCalendar[key].length) delete MOCK.contentCalendar[key];
+  saveData(); renderCalendar();
+  showToast('Konten dihapus', 'info');
+}
+
+document.addEventListener('DOMContentLoaded', renderCalendar);
+</script>
+</body>
+</html>

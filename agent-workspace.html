@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Agent Workspace — CreaAI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="agent-workspace" data-title="AI Workspace">
+
+<div id="sidebarOverlay" style="display:none;"></div>
+<div class="dashboard-layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="dashboard-main">
+    <div id="topbar" class="topbar"></div>
+    <main class="page-content">
+
+      <div class="badge badge-demo mb-4" style="display:inline-flex;">⚠️ Simulasi Demo — AI tidak terhubung ke layanan eksternal</div>
+
+      <div class="grid lg:grid-cols-3 gap-6" style="height:calc(100vh - 160px);min-height:600px;">
+
+        <!-- Chat Interface -->
+        <div class="lg:col-span-2 card" style="display:flex;flex-direction:column;overflow:hidden;height:100%;">
+          <!-- Header -->
+          <div style="padding:16px 20px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#3d2b8a,#7c5cd8);display:flex;align-items:center;justify-content:center;">
+                <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#0f172a;font-size:0.95rem;">AI Orchestrator</div>
+                <div style="font-size:0.75rem;color:#94a3b8;display:flex;align-items:center;gap:4px;">
+                  <span style="width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+                  Siap menerima instruksi
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <select id="businessSelect" class="form-select" style="width:auto;font-size:0.82rem;padding:6px 10px;">
+                <option>🌿 Javier Garden</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div id="chatMessages" class="chat-messages" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px;">
+            <!-- Welcome message -->
+            <div class="chat-msg">
+              <div class="chat-avatar" style="background:linear-gradient(135deg,#3d2b8a,#7c5cd8);color:white;font-size:0.85rem;">AI</div>
+              <div class="chat-bubble" style="background:white;border:1px solid #f1f5f9;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                <p style="font-weight:600;color:#0f172a;margin-bottom:8px;">Halo! Saya AI Orchestrator CreaAI</p>
+                <p style="color:#475569;font-size:0.875rem;margin-bottom:10px;">Ceritakan pekerjaan bisnis yang ingin Anda selesaikan, dan saya akan memilih AI Agent yang paling tepat untuk membantu Anda.</p>
+                <div style="background:#f8f5ff;border-radius:8px;padding:10px;margin-top:8px;">
+                  <p style="font-size:0.8rem;font-weight:600;color:#5b3fd4;margin-bottom:6px;">Contoh instruksi:</p>
+                  <div class="space-y-1" id="examplePrompts">
+                    <div onclick="usePrompt(this)" class="cursor-pointer p-2 rounded-lg hover:bg-purple-100 text-xs text-purple-700 transition-all" style="cursor:pointer;">"Bantu saya membuat strategi pemasaran untuk Anthurium Jemanii"</div>
+                    <div onclick="usePrompt(this)" class="cursor-pointer p-2 rounded-lg hover:bg-purple-100 text-xs text-purple-700 transition-all" style="cursor:pointer;">"Buatkan caption Instagram yang menarik untuk Gelombang Cinta"</div>
+                    <div onclick="usePrompt(this)" class="cursor-pointer p-2 rounded-lg hover:bg-purple-100 text-xs text-purple-700 transition-all" style="cursor:pointer;">"Analisis bisnis Javier Garden dan berikan rekomendasi"</div>
+                    <div onclick="usePrompt(this)" class="cursor-pointer p-2 rounded-lg hover:bg-purple-100 text-xs text-purple-700 transition-all" style="cursor:pointer;">"Buat draft penawaran untuk pembeli wholesale"</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Processing Steps -->
+          <div id="aiProcessing" style="display:none;padding:12px 20px;background:#f8f5ff;border-top:1px solid #f0eaff;">
+            <p style="font-size:0.8rem;font-weight:600;color:#5b3fd4;margin-bottom:8px;">AI sedang memproses instruksi Anda...</p>
+            <div id="processingSteps"></div>
+          </div>
+
+          <!-- Input Area -->
+          <div class="chat-input-area" style="padding:16px 20px;">
+            <div style="display:flex;gap:10px;align-items:flex-end;">
+              <select id="agentSelect" class="form-select" style="width:auto;font-size:0.82rem;padding:8px 10px;flex-shrink:0;">
+                <option value="auto">⚡ Auto-Select Agent</option>
+                <option value="business">🧠 Business Understanding</option>
+                <option value="marketing">📊 Marketing Strategy</option>
+                <option value="content">✍️ Content Creation</option>
+                <option value="planning">📅 Content Planning</option>
+                <option value="sales">💼 Sales Agent</option>
+                <option value="analyst">📈 Business Analyst</option>
+              </select>
+              <div style="flex:1;position:relative;">
+                <textarea id="chatInput" class="form-textarea" placeholder="Ceritakan pekerjaan bisnis yang ingin Anda selesaikan..." style="min-height:52px;max-height:140px;padding-right:60px;resize:none;" rows="2" onkeydown="handleEnter(event)"></textarea>
+              </div>
+              <button onclick="sendMessage()" class="btn btn-primary" style="flex-shrink:0;height:52px;padding:0 20px;">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Kirim
+              </button>
+            </div>
+            <div style="font-size:0.75rem;color:#94a3b8;margin-top:6px;display:flex;justify-content:space-between;">
+              <span>Tekan Enter untuk kirim, Shift+Enter untuk baris baru</span>
+              <span>💳 <span class="credit-display">850</span> credits tersisa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Task History -->
+        <div class="flex flex-col gap-4">
+          <!-- Credit Usage -->
+          <div class="card p-4">
+            <h3 style="font-weight:700;color:#0f172a;font-size:0.9rem;margin-bottom:12px;">💳 Credit Usage</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:0.8rem;color:#475569;">Tersisa</span>
+              <span style="font-weight:700;color:#5b3fd4;font-size:1.1rem;" class="credit-display">850</span>
+            </div>
+            <div class="progress-bar" style="margin-bottom:6px;">
+              <div class="progress-fill" id="creditBar" style="width:85%;"></div>
+            </div>
+            <div style="font-size:0.72rem;color:#94a3b8;">850 / 1000 credits (Growth Plan)</div>
+            <a href="credit-usage.html" class="btn btn-ghost btn-sm w-full mt-3 justify-center" style="display:flex;">Top Up Credits</a>
+          </div>
+
+          <!-- Task History -->
+          <div class="card p-4" style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
+            <h3 style="font-weight:700;color:#0f172a;font-size:0.9rem;margin-bottom:12px;">📋 Task History</h3>
+            <div id="taskHistory" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Agent Info -->
+          <div class="card p-4" id="agentInfoPanel">
+            <h3 style="font-weight:700;color:#0f172a;font-size:0.9rem;margin-bottom:10px;">🤖 Agent Aktif</h3>
+            <div id="agentInfoContent" style="font-size:0.82rem;color:#475569;">
+              Pilih agent spesifik atau biarkan AI memilih secara otomatis.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+const AGENT_COSTS = { auto:15, business:15, marketing:20, content:10, planning:15, sales:20, analyst:25 };
+const AGENT_INFO = {
+  auto: { name:'Auto-Select', icon:'⚡', desc:'AI Orchestrator memilih agent terbaik' },
+  business: { name:'Business Understanding', icon:'🧠', desc:'Analisis profil dan karakteristik bisnis • 15 credits' },
+  marketing: { name:'Marketing Strategy', icon:'📊', desc:'Strategi pemasaran & channel rekomendasi • 20 credits' },
+  content: { name:'Content Creation', icon:'✍️', desc:'Caption IG, deskripsi produk, naskah video • 10 credits' },
+  planning: { name:'Content Planning', icon:'📅', desc:'Kalender konten & jadwal publikasi • 15 credits' },
+  sales: { name:'Sales Assistant', icon:'💼', desc:'Draft penawaran & strategi penjualan • 20 credits' },
+  analyst: { name:'Business Analyst', icon:'📈', desc:'Analisis performa & rekomendasi bisnis • 25 credits' }
+};
+
+let taskHistory = [];
+
+document.getElementById('agentSelect').addEventListener('change', function() {
+  const info = AGENT_INFO[this.value];
+  if (info) {
+    document.getElementById('agentInfoContent').innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:1.3rem;">${info.icon}</span>
+        <span style="font-weight:600;color:#0f172a;">${info.name}</span>
+      </div>
+      <p>${info.desc}</p>`;
+  }
+});
+
+function usePrompt(el) {
+  document.getElementById('chatInput').value = el.textContent.replace(/"/g,'').trim();
+  document.getElementById('chatInput').focus();
+}
+
+function handleEnter(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function addMessage(role, content, extraHTML = '') {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  const isUser = role === 'user';
+  div.innerHTML = `
+    ${isUser ? '' : `<div class="chat-avatar" style="background:linear-gradient(135deg,#3d2b8a,#7c5cd8);color:white;font-size:0.8rem;">AI</div>`}
+    <div class="chat-bubble">
+      <div style="white-space:pre-wrap;font-size:0.88rem;">${content}</div>
+      ${extraHTML}
+    </div>
+    ${isUser ? `<div class="chat-avatar" style="background:linear-gradient(135deg,#5b3fd4,#8b5cf6);color:white;font-size:0.82rem;">JP</div>` : ''}`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const agentSelect = document.getElementById('agentSelect');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const agentKey = agentSelect.value;
+  const cost = AGENT_COSTS[agentKey] || 15;
+
+  if (!deductCredits(cost, AGENT_INFO[agentKey]?.name || 'AI Orchestrator')) return;
+
+  addMessage('user', msg);
+  input.value = '';
+
+  // Show processing
+  const proc = document.getElementById('aiProcessing');
+  proc.style.display = 'block';
+  const steps = document.getElementById('processingSteps');
+  const stepLabels = [
+    'Menganalisis instruksi Anda...',
+    'Memilih AI Agent yang relevan...',
+    'Agent sedang memproses tugas...',
+    'Menggabungkan hasil AI Agent...',
+    '✅ Tugas selesai!'
+  ];
+  steps.innerHTML = stepLabels.map((s,i) => `<div class="ai-step pending" id="step${i}">⏳ ${s}</div>`).join('');
+
+  for (let i = 0; i < stepLabels.length; i++) {
+    await new Promise(r => setTimeout(r, 600));
+    if (i > 0) document.getElementById(`step${i-1}`).className = 'ai-step done';
+    document.getElementById(`step${i}`).className = 'ai-step active';
+    document.getElementById(`step${i}`).innerHTML = `<div class="animate-spin" style="width:14px;height:14px;border:2px solid #5b3fd4;border-top-color:transparent;border-radius:50%;"></div> ${stepLabels[i]}`;
+  }
+  await new Promise(r => setTimeout(r, 600));
+  proc.style.display = 'none';
+
+  // Generate response
+  let response = '';
+  const msgLower = msg.toLowerCase();
+  if (msgLower.includes('strategi') || msgLower.includes('marketing') || agentKey === 'marketing') {
+    const product = extractProduct(msg);
+    response = AI_RESPONSES.marketingStrategy(product, 'Javier Garden');
+  } else if (msgLower.includes('caption') || msgLower.includes('instagram') || msgLower.includes('ig') || agentKey === 'content') {
+    const product = extractProduct(msg);
+    response = AI_RESPONSES.captionInstagram(product);
+  } else if (msgLower.includes('analisis') || msgLower.includes('analyst') || agentKey === 'analyst') {
+    response = AI_RESPONSES.businessAnalysis();
+  } else if (msgLower.includes('penawaran') || msgLower.includes('sales') || msgLower.includes('tawaran') || agentKey === 'sales') {
+    const product = extractProduct(msg);
+    response = AI_RESPONSES.salesOffer(product);
+  } else if (msgLower.includes('naskah') || msgLower.includes('video') || msgLower.includes('script')) {
+    const product = extractProduct(msg);
+    response = AI_RESPONSES.videoScript(product);
+  } else if (agentKey === 'business') {
+    response = `**Business Understanding — Javier Garden**\n\n✅ Profil bisnis Anda telah dianalisis.\n\n**Ringkasan:**\n• Bisnis: Javier Garden\n• Kategori: Tanaman Hias / Ornamental Plants\n• Channel: Instagram, WhatsApp, YouTube, Marketplace, Facebook Groups\n• Produk utama: Anthurium Jemanii, Gelombang Cinta, Kuping Gajah, Philodendron, Aglaonema, Superboom\n\n**Karakteristik Bisnis:**\n• Stok tanaman dapat berubah kondisi seiring pertumbuhan\n• Pemasaran multi-channel yang aktif\n• Memiliki jaringan dengan penjual dan pemilik greenhouse\n• Perlu konsistensi konten marketing\n\n*Gunakan profil ini sebagai dasar untuk menggunakan Agent lainnya.*`;
+  } else {
+    response = `Saya memahami permintaan Anda terkait bisnis Javier Garden.\n\nBerdasarkan instruksi "${msg}", saya merekomendasikan menggunakan:\n\n• **Content Creation Agent** — untuk membuat konten marketing\n• **Marketing Strategy Agent** — untuk merencanakan strategi\n• **Sales Agent** — untuk draft penawaran\n\nSilakan pilih agent spesifik di dropdown, atau saya bisa membantu lebih detail jika Anda menjelaskan produk dan tujuan yang ingin dicapai.\n\n*Contoh: "Buat caption Instagram untuk Anthurium Jemanii dengan tone yang menarik"*`;
+  }
+
+  const taskId = Date.now();
+  taskHistory.unshift({ id: taskId, msg: msg.substring(0,40)+'...', agent: AGENT_INFO[agentKey]?.name, time: 'Baru saja' });
+  renderTaskHistory();
+
+  addMessage('assistant', response, `
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      <button onclick="copyToClipboard(this.closest('.chat-bubble').querySelector('div').textContent,this)" class="btn btn-ghost btn-sm">📋 Salin</button>
+      <button onclick="saveContent(this.closest('.chat-bubble').querySelector('div').textContent);showToast('Konten disimpan!','success')" class="btn btn-ghost btn-sm">💾 Simpan</button>
+      <a href="content-planning.html" class="btn btn-ghost btn-sm">📅 Ke Content Planner</a>
+    </div>`);
+}
+
+function extractProduct(msg) {
+  const products = ['anthurium jemanii','gelombang cinta','kuping gajah','philodendron','aglaonema','superboom'];
+  const lower = msg.toLowerCase();
+  for (const p of products) {
+    if (lower.includes(p)) return p.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+  }
+  return 'Produk Javier Garden';
+}
+
+function renderTaskHistory() {
+  const el = document.getElementById('taskHistory');
+  if (!taskHistory.length && MOCK.recentActivities.length) {
+    el.innerHTML = MOCK.recentActivities.slice(0,5).map(a => `
+      <div style="padding:8px;border-radius:8px;background:#f8fafc;border:1px solid #f1f5f9;">
+        <div style="font-size:0.78rem;font-weight:600;color:#1e293b;">${a.icon} ${a.action}</div>
+        <div style="font-size:0.72rem;color:#94a3b8;margin-top:2px;">${a.time}</div>
+      </div>`).join('');
+    return;
+  }
+  el.innerHTML = taskHistory.slice(0,8).map(t => `
+    <div style="padding:8px;border-radius:8px;background:#f8fafc;border:1px solid #f1f5f9;">
+      <div style="font-size:0.78rem;font-weight:600;color:#1e293b;">${t.msg}</div>
+      <div style="font-size:0.72rem;color:#94a3b8;margin-top:2px;">${t.time}</div>
+    </div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderTaskHistory(); });
+</script>
+</body>
+</html>

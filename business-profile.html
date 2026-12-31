@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Business Profile — CreaAI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="business-profile" data-title="Business Profile">
+<div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99;"></div>
+<div class="dashboard-layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="dashboard-main">
+    <div id="topbar" class="topbar"></div>
+    <main class="page-content">
+
+      <!-- Profile Header -->
+      <div class="rounded-2xl p-6 mb-6 relative overflow-hidden" style="background:linear-gradient(135deg,#1e0a3c,#3d2b8a);">
+        <div class="absolute right-0 top-0 w-48 h-48 rounded-full opacity-10" style="background:white;transform:translate(30%,-30%)"></div>
+        <div class="relative z-10 flex items-start gap-5 flex-wrap">
+          <div style="width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div class="badge mb-2" style="background:rgba(196,176,244,0.2);color:#c4b0f4;">Profil Bisnis Aktif</div>
+            <h1 style="font-size:1.5rem;font-weight:700;color:white;">Javier Garden</h1>
+            <p style="color:rgba(196,176,244,0.8);font-size:0.9rem;margin-top:4px;">Ornamental Plants / Tanaman Hias</p>
+          </div>
+          <button onclick="editProfile()" class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.2);">Edit Profil</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Business Info -->
+        <div class="lg:col-span-2 flex flex-col gap-5">
+          <!-- Description -->
+          <div class="card p-5">
+            <h2 style="font-weight:700;color:#0f172a;margin-bottom:12px;font-size:1rem;">Deskripsi Bisnis</h2>
+            <p style="font-size:0.9rem;color:#475569;line-height:1.7;" id="bizDesc">
+              Javier Garden merupakan usaha tanaman hias yang memasarkan produk melalui berbagai kanal digital dan bekerja sama dengan penjual tanaman serta pemilik greenhouse.
+            </p>
+            <div class="mt-3 p-3 rounded-xl" style="background:#f8f5ff;border:1px solid #f0eaff;">
+              <p style="font-size:0.8rem;color:#7c5cd8;"><strong>Konteks Bisnis:</strong> Stok tanaman dapat berubah kondisi seiring pertumbuhan. Foto, jumlah daun, kondisi, dan harga perlu diperbarui secara berkala.</p>
+            </div>
+          </div>
+
+          <!-- Products -->
+          <div class="card p-5">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+              <h2 style="font-weight:700;color:#0f172a;font-size:1rem;">Produk Aktif</h2>
+              <button onclick="addProduct()" class="btn btn-secondary btn-sm">+ Tambah Produk</button>
+            </div>
+            <div id="productGrid" class="grid md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Marketing Channels -->
+          <div class="card p-5">
+            <h2 style="font-weight:700;color:#0f172a;margin-bottom:16px;font-size:1rem;">Channel Pemasaran</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="channelGrid"></div>
+          </div>
+        </div>
+
+        <!-- Sidebar Info -->
+        <div class="flex flex-col gap-4">
+          <!-- Quick Stats -->
+          <div class="card p-5">
+            <h3 style="font-weight:700;color:#0f172a;margin-bottom:14px;font-size:0.95rem;">Statistik Bisnis</h3>
+            <div class="space-y-3">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;">
+                <span style="font-size:0.85rem;color:#475569;">Total Produk</span>
+                <span style="font-weight:700;color:#0f172a;">6</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;">
+                <span style="font-size:0.85rem;color:#475569;">Channel Aktif</span>
+                <span style="font-weight:700;color:#0f172a;">5</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;">
+                <span style="font-size:0.85rem;color:#475569;">AI Tasks Selesai</span>
+                <span style="font-weight:700;color:#0f172a;" id="profTasks">24</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+                <span style="font-size:0.85rem;color:#475569;">Konten Dibuat</span>
+                <span style="font-weight:700;color:#0f172a;" id="profContent">47</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card p-5">
+            <h3 style="font-weight:700;color:#0f172a;margin-bottom:14px;font-size:0.95rem;">Gunakan AI untuk Bisnis Ini</h3>
+            <div class="space-y-2">
+              <a href="business-understanding.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-50 transition-all" style="text-decoration:none;">
+                <span style="font-size:0.85rem;font-weight:500;color:#1e293b;">Analisis Profil Bisnis</span>
+              </a>
+              <a href="marketing-strategy.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-50 transition-all" style="text-decoration:none;">
+                <span style="font-size:0.85rem;font-weight:500;color:#1e293b;">Buat Strategi Marketing</span>
+              </a>
+              <a href="content-creation.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-50 transition-all" style="text-decoration:none;">
+                <span style="font-size:0.85rem;font-weight:500;color:#1e293b;">Generate Konten</span>
+              </a>
+              <a href="agent-workspace.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-50 transition-all" style="text-decoration:none;">
+                <span style="font-size:0.85rem;font-weight:500;color:#1e293b;">AI Workspace</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="card p-5" style="background:#fffbeb;border:1px solid #fde68a;">
+            <h3 style="font-weight:700;color:#92400e;margin-bottom:8px;font-size:0.9rem;">Catatan Penting</h3>
+            <p style="font-size:0.8rem;color:#92400e;line-height:1.6;">CreaAI tidak memperbarui stok, harga, atau kondisi tanaman secara otomatis. Pastikan informasi yang Anda inputkan sudah terkini sebelum menggunakan AI Agent.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="script.js"></script>
+<script>
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = MOCK.business.products.map((p, idx) => `
+    <div style="padding:14px;border-radius:12px;border:1px solid #f1f5f9;background:#fafafa;position:relative;" class="hover:border-purple-200 transition-all">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:1.2rem;">🌿</span>
+        <div style="font-weight:600;color:#0f172a;font-size:0.88rem;">${p.name}</div>
+      </div>
+      <div class="badge badge-purple" style="font-size:0.7rem;">${p.category}</div>
+      <div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">${p.notes}</div>
+      <div style="display:flex;gap:4px;margin-top:8px;">
+        <button onclick="editProductItem(${idx})" class="btn btn-ghost btn-sm" style="font-size:0.72rem;padding:4px 10px;">Edit</button>
+        <a href="content-creation.html" class="btn btn-secondary btn-sm" style="font-size:0.72rem;padding:4px 10px;text-decoration:none;">Buat Konten</a>
+      </div>
+    </div>`).join('');
+}
+
+function renderChannels() {
+  const icons = { Instagram:'📸', WhatsApp:'💬', YouTube:'🎬', Marketplace:'🛒', 'Facebook Groups':'👥' };
+  const grid = document.getElementById('channelGrid');
+  grid.innerHTML = MOCK.business.channels.map(c => `
+    <div style="padding:12px;border-radius:10px;border:1px solid #f0eaff;background:#f8f5ff;text-align:center;">
+      <div style="font-size:1.5rem;margin-bottom:4px;">${icons[c]||'📱'}</div>
+      <div style="font-size:0.8rem;font-weight:600;color:#5b3fd4;">${c}</div>
+    </div>`).join('');
+}
+
+function editProfile() {
+  showModal('Edit Profil Bisnis', `
+    <div class="space-y-3">
+      <div class="form-group"><label class="form-label">Nama Bisnis</label><input type="text" id="ep_name" class="form-input" value="Javier Garden"/></div>
+      <div class="form-group"><label class="form-label">Kategori</label><input type="text" id="ep_cat" class="form-input" value="Ornamental Plants / Tanaman Hias"/></div>
+      <div class="form-group"><label class="form-label">Deskripsi</label><textarea id="ep_desc" class="form-textarea">${document.getElementById('bizDesc').textContent.trim()}</textarea></div>
+    </div>`,
+    `<button onclick="closeModal()" class="btn btn-ghost btn-sm">Batal</button>
+     <button onclick="saveProfile()" class="btn btn-primary btn-sm">Simpan</button>`
+  );
+}
+
+function saveProfile() {
+  const desc = document.getElementById('ep_desc').value;
+  document.getElementById('bizDesc').textContent = desc;
+  closeModal(); showToast('Profil berhasil diperbarui!', 'success');
+}
+
+function addProduct() {
+  showModal('Tambah Produk', `
+    <div class="space-y-3">
+      <div class="form-group"><label class="form-label">Nama Produk *</label><input type="text" id="ap_name" class="form-input" placeholder="Nama produk"/></div>
+      <div class="form-group"><label class="form-label">Kategori</label><input type="text" id="ap_cat" class="form-input" placeholder="Kategori"/></div>
+      <div class="form-group"><label class="form-label">Catatan</label><input type="text" id="ap_notes" class="form-input" placeholder="Catatan kondisi/stok"/></div>
+    </div>`,
+    `<button onclick="closeModal()" class="btn btn-ghost btn-sm">Batal</button>
+     <button onclick="saveNewProduct()" class="btn btn-primary btn-sm">Tambah</button>`
+  );
+}
+
+function saveNewProduct() {
+  const name = document.getElementById('ap_name').value.trim();
+  if (!name) { showToast('Nama produk wajib diisi', 'error'); return; }
+  MOCK.business.products.push({ name, category: document.getElementById('ap_cat').value || 'Tanaman Hias', notes: document.getElementById('ap_notes').value || '' });
+  closeModal(); renderProducts(); showToast('Produk ditambahkan!', 'success');
+}
+
+function editProductItem(idx) {
+  const p = MOCK.business.products[idx];
+  showModal('Edit Produk', `
+    <div class="space-y-3">
+      <div class="form-group"><label class="form-label">Nama Produk</label><input type="text" id="epd_name" class="form-input" value="${p.name}"/></div>
+      <div class="form-group"><label class="form-label">Catatan</label><input type="text" id="epd_notes" class="form-input" value="${p.notes}"/></div>
+    </div>`,
+    `<button onclick="closeModal()" class="btn btn-ghost btn-sm">Batal</button>
+     <button onclick="saveEditProduct(${idx})" class="btn btn-primary btn-sm">Simpan</button>
+     <button onclick="deleteProduct(${idx})" class="btn btn-ghost btn-sm" style="color:#9a3412;">Hapus</button>`
+  );
+}
+
+function saveEditProduct(idx) {
+  MOCK.business.products[idx].name = document.getElementById('epd_name').value;
+  MOCK.business.products[idx].notes = document.getElementById('epd_notes').value;
+  closeModal(); renderProducts(); showToast('Produk diperbarui!', 'success');
+}
+
+function deleteProduct(idx) {
+  if (!confirm('Hapus produk ini?')) return;
+  MOCK.business.products.splice(idx, 1);
+  closeModal(); renderProducts(); showToast('Produk dihapus', 'info');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts(); renderChannels();
+  document.getElementById('profTasks').textContent = MOCK.stats.totalTasks;
+  document.getElementById('profContent').textContent = MOCK.stats.contentGenerated;
+});
+</script>
+</body>
+</html>

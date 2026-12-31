@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — CreaAI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+<div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99;"></div>
+<div class="dashboard-layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="dashboard-main">
+    <div id="topbar" class="topbar"></div>
+    <main class="page-content">
+
+      <!-- Welcome Banner -->
+      <div style="border-radius:20px;padding:28px 32px;margin-bottom:24px;position:relative;overflow:hidden;background:linear-gradient(135deg,#3d2b8a,#5b3fd4,#7c5cd8);">
+        <div style="position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+        <div style="position:relative;z-index:1;">
+          <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:6px;background:rgba(255,255,255,0.12);margin-bottom:12px;">
+            <span style="font-size:0.72rem;font-weight:600;color:rgba(255,255,255,0.8);letter-spacing:0.04em;">Profil Aktif: Javier Garden</span>
+          </div>
+          <h1 style="font-size:1.4rem;font-weight:700;color:white;margin-bottom:6px;">Selamat datang di CreaAI!</h1>
+          <p style="color:rgba(196,176,244,0.8);font-size:0.88rem;margin-bottom:20px;">Siap mengembangkan bisnis Anda hari ini?</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="agent-workspace.html" class="btn btn-sm" style="background:white;color:#3d2b8a;font-weight:700;">Mulai AI Workspace</a>
+            <a href="business-profile.html" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.25);">Lihat Profil Bisnis</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo notice -->
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:#fff7ed;border:1px dashed #fed7aa;color:#9a3412;font-size:0.78rem;font-weight:500;margin-bottom:20px;">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Mode Demo — Data merupakan contoh simulasi, bukan data aktual bisnis
+      </div>
+
+      <!-- Stats Grid -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#f0eaff;">
+            <svg width="20" height="20" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="stat-value" id="statTasks">24</div>
+          <div class="stat-label">Total Tugas AI</div>
+          <div class="stat-change">+3 minggu ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fef9c3;">
+            <svg width="20" height="20" fill="none" stroke="#d97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <div class="stat-value credit-display">850</div>
+          <div class="stat-label">Kredit Tersisa</div>
+          <div class="stat-change" style="color:#d97706;">Paket Growth</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dcfce7;">
+            <svg width="20" height="20" fill="none" stroke="#16a34a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="stat-value" id="statContent">47</div>
+          <div class="stat-label">Konten Dibuat</div>
+          <div class="stat-change">+5 minggu ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dbeafe;">
+            <svg width="20" height="20" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Konten Terjadwal</div>
+          <div class="stat-change">November 2024</div>
+        </div>
+      </div>
+
+      <!-- AI Agents + Right Panel -->
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;margin-bottom:20px;">
+        <!-- AI Agent Cards -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <h2 style="font-size:0.95rem;font-weight:700;color:#0f172a;">AI Agent Anda</h2>
+            <a href="agent-workspace.html" class="btn btn-secondary btn-sm">Buka AI Workspace</a>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;" id="agentGrid"></div>
+        </div>
+
+        <!-- Right Panel -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <!-- Quick Actions -->
+          <div class="card p-4">
+            <h3 style="font-size:0.88rem;font-weight:700;color:#0f172a;margin-bottom:12px;">Aksi Cepat</h3>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <a href="content-creation.html" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#f8f5ff'" onmouseout="this.style.background='transparent'">
+                <svg width="15" height="15" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <div><div style="font-size:0.83rem;font-weight:600;color:#1e293b;">Buat Caption Instagram</div><div style="font-size:0.72rem;color:#94a3b8;">Content Creation Agent</div></div>
+              </a>
+              <a href="marketing-strategy.html" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#f8f5ff'" onmouseout="this.style.background='transparent'">
+                <svg width="15" height="15" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <div><div style="font-size:0.83rem;font-weight:600;color:#1e293b;">Buat Strategi Pemasaran</div><div style="font-size:0.72rem;color:#94a3b8;">Marketing Strategy Agent</div></div>
+              </a>
+              <a href="content-planning.html" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#f8f5ff'" onmouseout="this.style.background='transparent'">
+                <svg width="15" height="15" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <div><div style="font-size:0.83rem;font-weight:600;color:#1e293b;">Jadwalkan Konten</div><div style="font-size:0.72rem;color:#94a3b8;">Content Planning Agent</div></div>
+              </a>
+              <a href="sales-agent.html" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#f8f5ff'" onmouseout="this.style.background='transparent'">
+                <svg width="15" height="15" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                <div><div style="font-size:0.83rem;font-weight:600;color:#1e293b;">Buat Draft Penawaran</div><div style="font-size:0.72rem;color:#94a3b8;">Sales Assistant Agent</div></div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Business Overview -->
+          <div class="card p-4">
+            <h3 style="font-size:0.88rem;font-weight:700;color:#0f172a;margin-bottom:12px;">Profil Bisnis</h3>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+              <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#f0eaff,#ddd6fe);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:0.88rem;color:#0f172a;">Javier Garden</div>
+                <div style="font-size:0.75rem;color:#94a3b8;">Tanaman Hias · Multi-kanal</div>
+              </div>
+            </div>
+            <div style="font-size:0.78rem;color:#64748b;margin-bottom:8px;">Produk:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;" id="productTags"></div>
+            <a href="business-profile.html" class="btn btn-secondary btn-sm" style="display:flex;justify-content:center;width:100%;box-sizing:border-box;">Lihat Profil Lengkap</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activities -->
+      <div class="card p-5">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <h2 style="font-size:0.95rem;font-weight:700;color:#0f172a;">Aktivitas Terakhir</h2>
+          <span style="font-size:0.75rem;color:#94a3b8;background:#f8fafc;padding:3px 10px;border-radius:6px;border:1px solid #f1f5f9;">5 aktivitas terakhir</span>
+        </div>
+        <div id="recentActivities"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="script.js"></script>
+<script>
+const AGENT_PAGES = [
+  { id:'business-understanding', label:'Business Understanding', desc:'Analisis profil dan karakteristik bisnis', href:'business-understanding.html',
+    icon:`<svg width="18" height="18" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`, color:'#f0eaff' },
+  { id:'marketing-strategy', label:'Marketing Strategy', desc:'Strategi pemasaran yang tepat sasaran', href:'marketing-strategy.html',
+    icon:`<svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`, color:'#dbeafe' },
+  { id:'content-creation', label:'Content Creation', desc:'Konten marketing siap pakai', href:'content-creation.html',
+    icon:`<svg width="18" height="18" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`, color:'#d1fae5' },
+  { id:'content-planning', label:'Content Planning', desc:'Kalender konten bulanan', href:'content-planning.html',
+    icon:`<svg width="18" height="18" fill="none" stroke="#d97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`, color:'#fef9c3' },
+  { id:'sales-agent', label:'Sales Assistant', desc:'Draft penawaran dan penjualan', href:'sales-agent.html',
+    icon:`<svg width="18" height="18" fill="none" stroke="#db2777" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`, color:'#fce7f3' },
+  { id:'business-analyst', label:'Business Analyst', desc:'Analisis performa bisnis', href:'business-analyst.html',
+    icon:`<svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`, color:'#ddd6fe' },
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Agent grid
+  const grid = document.getElementById('agentGrid');
+  if (grid) {
+    grid.innerHTML = AGENT_PAGES.map(a => `
+      <a href="${a.href}" style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:12px;border:1px solid #f1f5f9;background:white;text-decoration:none;transition:all 0.25s;cursor:pointer;"
+         onmouseover="this.style.borderColor='#c4b0f4';this.style.boxShadow='0 6px 20px rgba(91,63,212,0.1)';this.style.transform='translateY(-2px)'"
+         onmouseout="this.style.borderColor='#f1f5f9';this.style.boxShadow='none';this.style.transform='none'">
+        <div style="width:38px;height:38px;border-radius:9px;background:${a.color};display:flex;align-items:center;justify-content:center;">${a.icon}</div>
+        <div style="font-size:0.82rem;font-weight:700;color:#0f172a;line-height:1.3;">${a.label}</div>
+        <div style="font-size:0.75rem;color:#64748b;line-height:1.4;">${a.desc}</div>
+        <div style="font-size:0.78rem;font-weight:600;color:#5b3fd4;margin-top:auto;">Gunakan &rarr;</div>
+      </a>`).join('');
+  }
+
+  // Product tags
+  const tags = document.getElementById('productTags');
+  if (tags) {
+    MOCK.business.products.slice(0,4).forEach(p => {
+      tags.innerHTML += `<span style="padding:2px 8px;border-radius:6px;font-size:0.7rem;font-weight:600;background:#f0eaff;color:#5b3fd4;">${p.name}</span>`;
+    });
+    if (MOCK.business.products.length > 4) {
+      tags.innerHTML += `<span style="padding:2px 8px;border-radius:6px;font-size:0.7rem;font-weight:600;background:#f1f5f9;color:#64748b;">+${MOCK.business.products.length-4} lainnya</span>`;
+    }
+  }
+
+  // Recent activities
+  const ra = document.getElementById('recentActivities');
+  if (ra) {
+    ra.innerHTML = MOCK.recentActivities.map(a => `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f8fafc;">
+        <div style="width:36px;height:36px;border-radius:9px;background:#f8f5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="15" height="15" fill="none" stroke="#5b3fd4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.85rem;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.action}</div>
+          <div style="font-size:0.75rem;color:#94a3b8;margin-top:1px;">${a.agent}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:6px;background:#dcfce7;color:#166534;font-size:0.72rem;font-weight:600;">
+            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Selesai
+          </div>
+          <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">${a.time}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  // Responsive stats grid
+  if (window.innerWidth < 640) {
+    document.getElementById('statsGrid').style.gridTemplateColumns = 'repeat(2,1fr)';
+    document.querySelector('[style*="grid-template-columns:1fr 320px"]').style.gridTemplateColumns = '1fr';
+    document.getElementById('agentGrid').style.gridTemplateColumns = 'repeat(2,1fr)';
+  }
+});
+</script>
+</body>
+</html>
